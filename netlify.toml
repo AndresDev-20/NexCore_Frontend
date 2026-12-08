@@ -1,0 +1,43 @@
+# NexCore · pantallas en Netlify (ver Backend/deploy/README.md).
+# En Netlify: Base directory = la carpeta del frontend (vacío si este es el
+# repositorio del frontend); la variable VITE_API_URL se define en el panel.
+
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Aplicación de una sola página: cualquier ruta (/clients/123, /finance/…)
+# sirve index.html y React Router decide qué mostrar. Sin esto, recargar da 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Encabezados de seguridad para todas las pantallas.
+# - script-src 'self': solo los scripts propios (nada inyectado).
+# - connect-src https:: la API está en otro subdominio con HTTPS.
+# - blob:: vista previa de documentos y descargas de reportes.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Los archivos de /assets llevan un hash en el nombre: se pueden guardar un año.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# index.html siempre se revisa: así una versión nueva llega de inmediato.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

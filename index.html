@@ -8,19 +8,7 @@
     <meta name="description" content="NexCore — Centro de operaciones de Nexoon" />
     <meta name="theme-color" content="#000411" />
     <title>NexCore</title>
-    <script>
-      // Aplica el tema antes de pintar la página para evitar un destello de color.
-      (function () {
-        var preference = 'system';
-        try {
-          preference = localStorage.getItem('nexcore-theme') || 'system';
-        } catch (e) {}
-        var dark =
-          preference === 'dark' ||
-          (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
