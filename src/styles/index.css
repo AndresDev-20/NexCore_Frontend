@@ -1,0 +1,6 @@
+/* Punto de entrada de los estilos globales. El orden importa. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/exo-2';
+@import './tokens.css';
+@import './base.css';
+@import './animations.css';

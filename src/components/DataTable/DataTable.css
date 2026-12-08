@@ -1,0 +1,130 @@
+/* Bloque: data-table */
+.data-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* En pantallas angostas la tabla se desplaza horizontalmente, la página no. */
+.data-table__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+}
+
+.data-table__th {
+  position: sticky;
+  top: 0;
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-subtle);
+}
+
+.data-table__th:first-child,
+.data-table__td:first-child {
+  padding-left: var(--space-6);
+}
+
+.data-table__th:last-child,
+.data-table__td:last-child {
+  padding-right: var(--space-6);
+}
+
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.data-table__sort:hover {
+  color: var(--color-text);
+}
+
+.data-table__sort-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.5;
+}
+
+.data-table__sort-icon--active {
+  opacity: 1;
+  color: var(--color-primary);
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.data-table__row {
+  animation: fade-in var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.data-table__row:hover {
+  background: var(--color-surface-hover);
+}
+
+.data-table__row--clickable {
+  cursor: pointer;
+}
+
+.data-table__row--clickable:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.data-table__td {
+  height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: middle;
+  /* Una fila = una línea; si no cabe, la tabla se desplaza horizontalmente. */
+  white-space: nowrap;
+}
+
+.data-table__row:last-child .data-table__td {
+  border-bottom: none;
+}
+
+/* Alineación (los importes van a la derecha) */
+.data-table__cell--right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table__cell--center {
+  text-align: center;
+}
+
+.data-table__cell--left {
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .data-table__th:first-child,
+  .data-table__td:first-child {
+    padding-left: var(--space-4);
+  }
+
+  .data-table__th:last-child,
+  .data-table__td:last-child {
+    padding-right: var(--space-4);
+  }
+}

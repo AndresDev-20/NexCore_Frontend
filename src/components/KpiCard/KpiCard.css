@@ -1,0 +1,149 @@
+/* Bloque: kpi-card */
+.kpi-card {
+  --kpi-color: var(--color-primary);
+  --kpi-soft: var(--color-primary-soft);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* Línea de color superior que se extiende al pasar el ratón */
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 36px;
+  background: var(--kpi-color);
+  box-shadow: 0 0 12px var(--kpi-color);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.kpi-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.kpi-card:hover::before {
+  width: 100%;
+}
+
+.kpi-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kpi-card__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.kpi-card__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--kpi-soft);
+  color: var(--kpi-color);
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.kpi-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.kpi-card:hover .kpi-card__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.kpi-card__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  animation: fade-up var(--duration-slow) var(--ease-out);
+}
+
+.kpi-card__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.kpi-card__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-semibold);
+}
+
+.kpi-card__trend svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kpi-card__trend--good {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.kpi-card__trend--bad {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.kpi-card__trend--neutral {
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+}
+
+.kpi-card__hint {
+  color: var(--color-text-subtle);
+}
+
+/* Tonos */
+.kpi-card--success {
+  --kpi-color: var(--color-success);
+  --kpi-soft: var(--color-success-soft);
+}
+
+.kpi-card--warning {
+  --kpi-color: var(--color-warning);
+  --kpi-soft: var(--color-warning-soft);
+}
+
+.kpi-card--danger {
+  --kpi-color: var(--color-danger);
+  --kpi-soft: var(--color-danger-soft);
+}
+
+.kpi-card--neutral {
+  --kpi-color: var(--color-steel);
+  --kpi-soft: var(--color-surface-hover);
+}

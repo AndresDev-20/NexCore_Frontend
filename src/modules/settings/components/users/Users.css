@@ -1,0 +1,279 @@
+/* Bloque: user-filters */
+.user-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0 var(--space-6) var(--space-4);
+}
+
+/* Bloque: user-cell (celdas de la tabla de usuarios) */
+.user-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.user-cell__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.user-cell__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.user-cell__you {
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+}
+
+.user-cell__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.user-cell__roles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.user-cell__never {
+  color: var(--color-text-subtle);
+  font-style: italic;
+}
+
+.user-cell__actions {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+/* Bloque: role-picker (selección de roles en el formulario) */
+.role-picker {
+  border: none;
+}
+
+.role-picker__legend {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.role-picker__required {
+  color: var(--color-danger);
+}
+
+.role-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.role-picker__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.role-picker__option:hover {
+  border-color: var(--color-steel);
+}
+
+.role-picker__option input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.role-picker__option--checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.role-picker__option--locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.role-picker__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.role-picker__name {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.role-picker__custom {
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-hover);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.role-picker__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* Bloque: user-status (interruptor de activo en el formulario) */
+.user-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.user-status__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.user-status__hint {
+  font-size: var(--text-xs);
+}
+
+.user-form__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.user-form__note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-primary);
+}
+
+/* Bloque: temp-password */
+.temp-password {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.temp-password__user {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.temp-password__user dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.temp-password__user dd {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.temp-password__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  box-shadow: var(--shadow-glow);
+  animation: scale-in var(--duration-slow) var(--ease-spring);
+}
+
+.temp-password__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.temp-password__value {
+  flex: 1;
+  padding: 0;
+  background: none;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.12em;
+  color: var(--color-text);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.temp-password__copy--done {
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+}
+
+.temp-password__warning {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-warning);
+}
+
+.temp-password__warning svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.temp-password__ack {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.temp-password__ack input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+@media (max-width: 760px) {
+  .user-filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .role-picker__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

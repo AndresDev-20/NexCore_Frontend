@@ -1,0 +1,47 @@
+/* Bloque: splash */
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-height: 100dvh;
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
+.splash__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.splash__image {
+  width: 80px;
+  height: 80px;
+  border-radius: 28%;
+  box-shadow: var(--shadow-glow-accent);
+  animation: splash-breathe 1.8s var(--ease-in-out) infinite;
+}
+
+.splash__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 34%;
+  border: 2px solid transparent;
+  border-top-color: var(--color-accent);
+  border-right-color: rgb(0 140 255 / 0.45);
+  animation: orbit 1.4s linear infinite;
+}
+
+.splash__text {
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+@keyframes splash-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.94); }
+}

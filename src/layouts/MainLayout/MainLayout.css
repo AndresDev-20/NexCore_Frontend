@@ -1,0 +1,89 @@
+/* Bloque: app-shell — estructura general */
+.app-shell {
+  --shell-sidebar-width: var(--sidebar-width);
+
+  min-height: 100dvh;
+}
+
+.app-shell--collapsed {
+  --shell-sidebar-width: var(--sidebar-width-collapsed);
+}
+
+.app-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin-left: var(--shell-sidebar-width);
+  transition: margin-left var(--duration-slow) var(--ease-out);
+}
+
+.app-shell__content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-8);
+}
+
+.app-shell__content:focus {
+  outline: none;
+}
+
+/* Transición entre páginas */
+.app-shell__page {
+  animation: fade-up var(--duration-slow) var(--ease-out);
+}
+
+/* Fondo oscuro detrás del menú en móvil */
+.app-shell__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sidebar) - 1);
+  background: rgb(0 4 17 / 0.6);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Enlace de accesibilidad: visible solo al navegar con teclado */
+.app-shell__skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: var(--weight-semibold);
+  transform: translateY(-200%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.app-shell__skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--color-text-on-primary);
+}
+
+/* Tablet y móvil: el sidebar no ocupa espacio, se superpone */
+@media (max-width: 1023px) {
+  .app-shell__main {
+    margin-left: 0;
+  }
+
+  .app-shell__backdrop {
+    z-index: calc(var(--z-modal) - 1);
+  }
+
+  .app-shell--menu-open .app-shell__backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell__content {
+    padding: var(--space-5) var(--space-4);
+  }
+}

@@ -1,0 +1,84 @@
+/* ==========================================================================
+   NexCore — Animaciones
+   Keyframes compartidos. Los componentes los usan desde su propio CSS.
+
+   Entrada escalonada: cualquier elemento con la clase `animate-in` y la
+   variable --i (0, 1, 2...) aparece con un retraso proporcional:
+     <div class="kpi-card animate-in" style="--i: 2">
+   ========================================================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Brillo que recorre un skeleton de carga */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Latido para indicadores "en vivo" */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  70%  { box-shadow: 0 0 0 8px transparent; opacity: 0.9; }
+  100% { box-shadow: 0 0 0 0 transparent; opacity: 1; }
+}
+
+/* Brillo que cruza un elemento (botón primario, logo) */
+@keyframes sheen {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to   { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* Órbita del isotipo */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+.animate-in {
+  opacity: 0;
+  animation: fade-up var(--duration-slow) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger-step));
+}
+
+/* Accesibilidad: quien pide menos movimiento en su sistema no ve animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-in {
+    opacity: 1;
+  }
+}

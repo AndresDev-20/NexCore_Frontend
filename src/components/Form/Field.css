@@ -1,0 +1,200 @@
+/* Bloque: field — etiqueta + control + ayuda/error */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__label {
+  display: inline-flex;
+  gap: 2px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.field__required {
+  color: var(--color-danger);
+}
+
+.field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field__input {
+  width: 100%;
+  height: 42px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.field__input:hover:not(:disabled) {
+  border-color: var(--color-steel);
+}
+
+/* Foco: anillo luminoso */
+.field__input:focus-visible,
+.field__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft), 0 0 18px -6px var(--color-primary);
+}
+
+.field__input--with-icon {
+  padding-left: calc(var(--space-3) + 26px);
+}
+
+.field__input--select {
+  padding-right: calc(var(--space-3) + 24px);
+  appearance: none;
+  cursor: pointer;
+}
+
+.field__input--textarea {
+  height: auto;
+  min-height: 96px;
+  padding: var(--space-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field__icon,
+.field__chevron {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.field__icon {
+  left: var(--space-3);
+}
+
+.field__chevron {
+  right: var(--space-3);
+}
+
+.field__control:focus-within .field__icon {
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+.field__control:focus-within .field__chevron {
+  color: var(--color-primary);
+  transform: rotate(180deg);
+}
+
+.field__suffix {
+  position: absolute;
+  right: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.field__input--with-action {
+  padding-right: 44px;
+}
+
+.field__action {
+  position: absolute;
+  right: 4px;
+  display: flex;
+}
+
+/* Botón dentro del campo (p. ej. mostrar u ocultar contraseña) */
+.field__action-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-subtle);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.field__action-button:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.field__action-button svg {
+  width: 17px;
+  height: 17px;
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-danger);
+  animation: fade-down var(--duration-base) var(--ease-out);
+}
+
+.field__error svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Modificadores */
+.field--invalid .field__input,
+.field--invalid .field__input:hover:not(:disabled) {
+  border-color: var(--color-danger);
+}
+
+.field--invalid .field__input:focus {
+  box-shadow: 0 0 0 3px var(--color-danger-soft);
+}
+
+/* Sacudida breve al aparecer el error */
+.field--invalid .field__control {
+  animation: field-shake 0.36s var(--ease-out);
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+.field--disabled .field__input {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: var(--color-surface-hover);
+}
+
+.field--disabled .field__label {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,148 @@
+/* Bloque: toast-viewport — contenedor fijo de las notificaciones */
+.toast-viewport {
+  position: fixed;
+  inset: auto var(--space-6) var(--space-6) auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  width: min(380px, calc(100vw - var(--space-8)));
+  pointer-events: none;
+}
+
+/* Bloque: toast */
+.toast {
+  --toast-color: var(--color-primary);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--toast-color) 12%, transparent);
+  overflow: hidden;
+  pointer-events: auto;
+  animation: toast-in var(--duration-slow) var(--ease-spring);
+}
+
+.toast--leaving {
+  animation: toast-out 220ms var(--ease-in-out) forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(24px) scale(0.96); }
+}
+
+.toast__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--toast-color);
+}
+
+.toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.toast__message {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.toast__close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: -2px -4px 0 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-subtle);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.toast__close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.toast__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Barra de tiempo restante; se pausa al pasar el ratón */
+.toast__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--toast-color);
+  box-shadow: 0 0 8px var(--toast-color);
+  transform-origin: left;
+  animation-name: toast-progress;
+  animation-duration: var(--toast-duration, 5000ms);
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.toast:hover .toast__progress {
+  animation-play-state: paused;
+}
+
+.toast--leaving .toast__progress {
+  animation-play-state: paused;
+}
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+.toast--success { --toast-color: var(--color-success); }
+.toast--warning { --toast-color: var(--color-warning); }
+.toast--danger  { --toast-color: var(--color-danger); }
+
+@media (max-width: 600px) {
+  .toast-viewport {
+    inset: auto var(--space-4) var(--space-4) var(--space-4);
+    width: auto;
+  }
+}
+
+/* Con movimiento reducido la barra se oculta, pero sigue midiendo el tiempo
+   (la regla global acortaría la animación y cerraría el aviso al instante). */
+@media (prefers-reduced-motion: reduce) {
+  .toast .toast__progress {
+    opacity: 0;
+    animation-duration: var(--toast-duration, 5000ms) !important;
+  }
+}

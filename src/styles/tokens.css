@@ -1,0 +1,198 @@
+/* ==========================================================================
+   NexCore — Tokens de diseño
+   1. Primitivos: la paleta oficial de Nexoon. No se usan directamente en
+      componentes.
+   2. Semánticos: lo que usan los componentes (--color-bg, --color-text...).
+      Cambian según el tema (claro / oscuro).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Paleta Nexoon ---------- */
+  --nx-black: #000411;
+  --nx-navy-900: #010b23;
+  --nx-navy-800: #061126;
+  --nx-blue-600: #006cff;
+  --nx-blue-500: #008cff;
+  --nx-cyan-400: #00e5ff;
+  --nx-steel-400: #659ecc;
+  --nx-gray-400: #a8b3c2;
+  --nx-gray-100: #f4f7fa;
+  --nx-white: #ffffff;
+
+  /* Estados (finanzas, alertas). Elegidos para convivir con la paleta. */
+  --nx-green-500: #12b886;
+  --nx-green-400: #2ee6a6;
+  --nx-amber-500: #e69500;
+  --nx-amber-400: #ffc043;
+  --nx-red-500: #e5374f;
+  --nx-red-400: #ff5c74;
+
+  /* ---------- Tipografía ---------- */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Exo 2 Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Espaciado (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---------- Bordes ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --stagger-step: 60ms;
+
+  /* ---------- Capas ---------- */
+  --z-sidebar: 100;
+  --z-header: 200;
+  --z-dropdown: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ---------- Layout ---------- */
+  --sidebar-width: 264px;
+  --sidebar-width-collapsed: 76px;
+  --header-height: 64px;
+  --content-max-width: 1440px;
+}
+
+/* ==========================================================================
+   2. Tema OSCURO (identidad principal de Nexoon)
+   ========================================================================== */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--nx-black);
+  --color-bg-elevated: var(--nx-navy-900);
+  --color-surface: var(--nx-navy-800);
+  --color-surface-hover: #0b1a36;
+  --color-surface-active: #10234a;
+
+  --color-border: rgb(101 158 204 / 0.14);
+  --color-border-strong: rgb(101 158 204 / 0.28);
+
+  --color-text: var(--nx-gray-100);
+  --color-text-muted: var(--nx-gray-400);
+  --color-text-subtle: #6f7d92;
+  --color-text-on-primary: var(--nx-white);
+
+  --color-primary: var(--nx-blue-500);
+  --color-primary-hover: #26a0ff;
+  --color-primary-active: var(--nx-blue-600);
+  --color-primary-soft: rgb(0 140 255 / 0.14);
+  --color-accent: var(--nx-cyan-400);
+  --color-accent-soft: rgb(0 229 255 / 0.12);
+  --color-steel: var(--nx-steel-400);
+  /* Series de gráficas (validadas: daltonismo, contraste y separación sobre la superficie oscura) */
+  --chart-1: #008cff;
+  --chart-2: #d95926;
+
+  --color-success: var(--nx-green-400);
+  --color-success-soft: rgb(46 230 166 / 0.12);
+  --color-warning: var(--nx-amber-400);
+  --color-warning-soft: rgb(255 192 67 / 0.12);
+  --color-danger: var(--nx-red-400);
+  --color-danger-soft: rgb(255 92 116 / 0.12);
+
+  --color-focus-ring: rgb(0 229 255 / 0.55);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 0 0 1px rgb(0 140 255 / 0.35), 0 8px 28px -6px rgb(0 140 255 / 0.55);
+  --shadow-glow-accent: 0 0 24px -4px rgb(0 229 255 / 0.45);
+
+  /* Brillo de fondo sutil (identidad del logo) */
+  --backdrop-glow: radial-gradient(
+      ellipse 60% 40% at 15% -10%,
+      rgb(0 108 255 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(ellipse 50% 35% at 100% 0%, rgb(0 229 255 / 0.07), transparent 70%);
+}
+
+/* ==========================================================================
+   Tema CLARO
+   ========================================================================== */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: var(--nx-gray-100);
+  --color-bg-elevated: var(--nx-white);
+  --color-surface: var(--nx-white);
+  --color-surface-hover: #eef3f8;
+  --color-surface-active: #e3ebf4;
+
+  --color-border: #dfe6ee;
+  --color-border-strong: #c5d0dc;
+
+  --color-text: var(--nx-navy-800);
+  --color-text-muted: #55657a;
+  --color-text-subtle: #8593a6;
+  --color-text-on-primary: var(--nx-white);
+
+  --color-primary: var(--nx-blue-600);
+  --color-primary-hover: #1a7bff;
+  --color-primary-active: #0058d1;
+  --color-primary-soft: rgb(0 108 255 / 0.09);
+  --color-accent: #00a9c2;
+  --color-accent-soft: rgb(0 229 255 / 0.14);
+  --color-steel: #4a7ea8;
+  /* Series de gráficas (validadas sobre la superficie clara) */
+  --chart-1: #006cff;
+  --chart-2: #e0662a;
+
+  --color-success: var(--nx-green-500);
+  --color-success-soft: rgb(18 184 134 / 0.1);
+  --color-warning: var(--nx-amber-500);
+  --color-warning-soft: rgb(230 149 0 / 0.1);
+  --color-danger: var(--nx-red-500);
+  --color-danger-soft: rgb(229 55 79 / 0.08);
+
+  --color-focus-ring: rgb(0 108 255 / 0.45);
+
+  --shadow-sm: 0 1px 2px rgb(6 17 38 / 0.06);
+  --shadow-md: 0 8px 24px -10px rgb(6 17 38 / 0.18);
+  --shadow-lg: 0 24px 48px -18px rgb(6 17 38 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(0 108 255 / 0.25), 0 8px 24px -8px rgb(0 108 255 / 0.45);
+  --shadow-glow-accent: 0 0 20px -6px rgb(0 169 194 / 0.4);
+
+  --backdrop-glow: radial-gradient(
+    ellipse 60% 40% at 15% -10%,
+    rgb(0 108 255 / 0.08),
+    transparent 70%
+  );
+}

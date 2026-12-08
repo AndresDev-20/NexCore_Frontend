@@ -1,0 +1,208 @@
+/* Bloque: ntf-bell (campana de avisos del encabezado) */
+.ntf-bell {
+  position: relative;
+}
+
+.ntf-bell__trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.ntf-bell__trigger:hover,
+.ntf-bell--open .ntf-bell__trigger {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.ntf-bell__trigger:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ntf-bell__trigger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* La campana se mece una vez cuando cambia el número de avisos sin leer. */
+.ntf-bell__icon--ring {
+  transform-origin: top center;
+  animation: ntf-bell-ring 0.9s var(--ease-out) 1;
+}
+
+@keyframes ntf-bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  20% {
+    transform: rotate(14deg);
+  }
+
+  40% {
+    transform: rotate(-12deg);
+  }
+
+  60% {
+    transform: rotate(8deg);
+  }
+
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.ntf-bell__count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  box-shadow: 0 0 0 2px var(--color-bg);
+  color: var(--nx-white);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  line-height: 18px;
+  text-align: center;
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.ntf-bell__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-height: min(560px, calc(100vh - 96px));
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  transform-origin: top right;
+  animation: user-menu-in var(--duration-base) var(--ease-spring);
+}
+
+.ntf-bell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ntf-bell__title {
+  font-size: var(--text-md, var(--text-base));
+}
+
+.ntf-bell__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.ntf-bell__action:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.ntf-bell__action:disabled {
+  color: var(--color-text-subtle);
+  cursor: default;
+}
+
+.ntf-bell__action svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ntf-bell__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+
+.ntf-bell__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ntf-bell__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.ntf-bell__empty svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-subtle);
+}
+
+.ntf-bell__footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.ntf-bell__footer a {
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.ntf-bell__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  /* En el celular el panel ocupa el ancho de la pantalla, bajo el encabezado. */
+  .ntf-bell {
+    position: static;
+  }
+
+  .ntf-bell__panel {
+    top: 64px;
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ntf-bell__icon--ring,
+  .ntf-bell__count {
+    animation: none;
+  }
+}

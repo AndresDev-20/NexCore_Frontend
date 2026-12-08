@@ -1,0 +1,143 @@
+/* Bloque: button */
+.button {
+  --button-height: 40px;
+  --button-padding-x: var(--space-4);
+  --button-icon-size: 18px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--button-height);
+  padding: 0 var(--button-padding-x);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Elementos */
+.button__icon {
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.button:hover:not(:disabled) .button__icon {
+  transform: translateX(-1px) scale(1.08);
+}
+
+.button__spinner {
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Modificadores de tamaño */
+.button--sm {
+  --button-height: 32px;
+  --button-padding-x: var(--space-3);
+  --button-icon-size: 16px;
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.button--lg {
+  --button-height: 48px;
+  --button-padding-x: var(--space-6);
+  --button-icon-size: 20px;
+  font-size: var(--text-base);
+}
+
+.button--icon-only {
+  width: var(--button-height);
+  padding: 0;
+}
+
+.button--loading {
+  cursor: progress;
+}
+
+/* Modificadores de variante */
+.button--primary {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+/* Destello que cruza el botón primario al pasar el ratón */
+.button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.button--primary:hover:not(:disabled)::after {
+  animation: sheen 0.8s var(--ease-out);
+}
+
+.button--primary:active:not(:disabled) {
+  background: var(--color-primary-active);
+}
+
+.button--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.button--ghost {
+  color: var(--color-text-muted);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.button--danger {
+  background: var(--color-danger-soft);
+  border-color: transparent;
+  color: var(--color-danger);
+}
+
+.button--danger:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: var(--nx-white);
+}
