@@ -10,7 +10,7 @@
  */
 export const DEV_PROGRESS = {
   updatedOn: '2026-12-09',
-  currentPhase: 31,
+  currentPhase: 30,
   phases: [
     { number: 1, layer: 'Backend', title: 'Fundaciones', status: 'approved' },
     { number: 2, layer: 'Frontend', title: 'Sistema de diseño y layout', status: 'approved' },
@@ -168,10 +168,10 @@ export const DEV_PROGRESS = {
       number: 30,
       layer: 'Ambos',
       title: 'Endurecimiento, pruebas integrales y despliegue',
-      status: 'pending',
+      status: 'current',
       tasks: [
-        { id: '30.1', title: 'Revisión de seguridad integral', status: 'review' },
-        { id: '30.2', title: 'Registros, salud y configuración de producción', status: 'pending' },
+        { id: '30.1', title: 'Revisión de seguridad integral', status: 'approved' },
+        { id: '30.2', title: 'Registros, salud y configuración de producción', status: 'review' },
         { id: '30.3', title: 'Copias de seguridad y restauración', status: 'pending' },
         { id: '30.4', title: 'Carga por pantalla y rendimiento del frontend', status: 'pending' },
         { id: '30.5', title: 'Pruebas del frontend', status: 'pending' },
@@ -183,11 +183,11 @@ export const DEV_PROGRESS = {
       number: 31,
       layer: 'Ambos',
       title: 'Gastos: personales y del negocio',
-      status: 'current',
+      status: 'approved',
       tasks: [
         { id: '31.1', title: 'Gastos personales (backend)', status: 'approved' },
         { id: '31.2', title: 'Pantalla de gastos', status: 'approved' },
-        { id: '31.3', title: 'Reportes, verificación y despliegue', status: 'review' },
+        { id: '31.3', title: 'Reportes, verificación y despliegue', status: 'approved' },
       ],
     },
     {
