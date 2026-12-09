@@ -41,3 +41,10 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Manifiesto de la app instalable (Fase 33): con su tipo exacto y siempre revisado.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"

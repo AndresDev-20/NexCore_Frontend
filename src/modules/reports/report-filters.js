@@ -5,7 +5,7 @@
 import { periodRange } from '../finance/finance-period';
 
 /** Todos los filtros que la URL puede llevar, en el orden de la barra. */
-export const FILTER_FIELDS = ['dateFrom', 'dateTo', 'clientId', 'vendorId', 'projectId', 'categoryId', 'employeeId', 'userId', 'groupBy'];
+export const FILTER_FIELDS = ['dateFrom', 'dateTo', 'clientId', 'vendorId', 'projectId', 'categoryId', 'accountId', 'employeeId', 'userId', 'groupBy'];
 
 /** Filtros que son una lista de selección: su etiqueta y de dónde salen sus opciones. */
 export const SELECT_FILTERS = [
@@ -13,6 +13,7 @@ export const SELECT_FILTERS = [
   { field: 'vendorId', label: 'Proveedor', all: 'Todos los proveedores' },
   { field: 'projectId', label: 'Proyecto', all: 'Todos los proyectos' },
   { field: 'categoryId', label: 'Categoría', all: 'Todas las categorías' },
+  { field: 'accountId', label: 'Cuenta', all: 'Todas las cuentas' },
   { field: 'employeeId', label: 'Colaborador', all: 'Todo el equipo' },
   { field: 'userId', label: 'Usuario', all: 'Todos los usuarios' },
 ];
@@ -68,10 +69,13 @@ export function selectOptions(field, lookups, report) {
       return (lookups.users ?? []).map((u) => ({ value: u.id, label: `${u.fullName}${u.isActive ? '' : ' (inactivo)'}` }));
     case 'employeeId':
       return (lookups.employees ?? []).map((e) => ({ value: e.id, label: `${e.fullName}${e.isActive ? '' : ' (inactivo)'}` }));
+    case 'accountId':
+      return (lookups.accounts ?? []).map((a) => ({ value: a.id, label: `${a.name} · ${a.currencyCode}${a.isActive === false ? ' (inactiva)' : ''}` }));
     case 'categoryId': {
       // Ingresos se filtran con categorías de ingreso y gastos con las de gasto;
-      // el reporte lo indica con su tercero (cliente o proveedor).
-      const list = report.filters.includes('vendorId') ? lookups.expenseCategories : report.filters.includes('clientId') ? lookups.incomeCategories : [...(lookups.incomeCategories ?? []), ...(lookups.expenseCategories ?? [])];
+      // el reporte lo indica con su tercero (cliente o proveedor). Los gastos
+      // personales (Fase 31), con sus categorías.
+      const list = report.key === 'personal-expenses' ? lookups.personalCategories : report.filters.includes('vendorId') ? lookups.expenseCategories : report.filters.includes('clientId') ? lookups.incomeCategories : [...(lookups.incomeCategories ?? []), ...(lookups.expenseCategories ?? [])];
       const byId = new Map((list ?? []).map((c) => [c.id, c]));
       return (list ?? [])
         .map((c) => ({ value: c.id, label: `${c.parentId && byId.get(c.parentId) ? `${byId.get(c.parentId).name} › ` : ''}${c.name}${c.isActive === false ? ' (inactiva)' : ''}` }))

@@ -10,7 +10,7 @@
  */
 export const DEV_PROGRESS = {
   updatedOn: '2026-12-09',
-  currentPhase: 32,
+  currentPhase: 31,
   phases: [
     { number: 1, layer: 'Backend', title: 'Fundaciones', status: 'approved' },
     { number: 2, layer: 'Frontend', title: 'Sistema de diseño y layout', status: 'approved' },
@@ -183,25 +183,24 @@ export const DEV_PROGRESS = {
       number: 31,
       layer: 'Ambos',
       title: 'Gastos: personales y del negocio',
-      // En pausa (2026-12-08): se retoma al cerrar la Fase 32.
-      status: 'pending',
+      status: 'current',
       tasks: [
         { id: '31.1', title: 'Gastos personales (backend)', status: 'approved' },
-        { id: '31.2', title: 'Pantalla de gastos', status: 'review' },
-        { id: '31.3', title: 'Reportes, verificación y despliegue', status: 'pending' },
+        { id: '31.2', title: 'Pantalla de gastos', status: 'approved' },
+        { id: '31.3', title: 'Reportes, verificación y despliegue', status: 'review' },
       ],
     },
     {
       number: 32,
       layer: 'Ambos',
       title: 'Ventas de proyectos y mensualidades',
-      status: 'current',
+      status: 'approved',
       tasks: [
         { id: '32.1', title: 'Ventas de proyectos (backend)', status: 'approved' },
         { id: '32.2', title: 'Utilidad = lo cobrado', status: 'approved' },
         { id: '32.3', title: 'Pantallas de ventas', status: 'approved' },
         { id: '32.4', title: 'Animaciones andres.dev', status: 'approved' },
-        { id: '32.5', title: 'Verificación y despliegue', status: 'pending' },
+        { id: '32.5', title: 'Verificación y despliegue', status: 'approved' },
       ],
     },
     {

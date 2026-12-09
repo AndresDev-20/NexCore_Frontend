@@ -26,6 +26,7 @@ import { DOCUMENT_STATUSES } from '../finance-documents';
 import { WITHDRAWAL_STATUSES, categoryOptions, isNegative } from '../finance-labels';
 import { PERIOD_PRESETS, periodRange } from '../finance-period';
 import { useFinanceLookups } from '../hooks/useFinanceLookups';
+import { ReportLinks } from '../../reports/components/ReportLinks';
 
 const PAGE_SIZE = 15;
 // En «Todos» se mezclan las dos listas en el navegador: hasta 100 de cada tipo.
@@ -292,6 +293,17 @@ export function ExpensesPage() {
         <p className="finance-toolbar__range">
           {formatDateOnly(range.dateFrom)} — {formatDateOnly(range.dateTo)}
         </p>
+      )}
+
+      {/* Fase 31 (31.3): los reportes de estos gastos (cada enlace solo aparece con su permiso). */}
+      {!invalidRange && (
+        <ReportLinks
+          links={[
+            { key: 'personal-expenses', label: 'Gastos personales', params: { ...range, groupBy: 'category' } },
+            { key: 'expenses', label: 'Gastos del negocio', params: range },
+            { key: 'cashflow', label: 'Flujo de caja (con retiros)', params: range },
+          ]}
+        />
       )}
 
       {invalidRange ? (
