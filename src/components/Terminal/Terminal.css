@@ -1,0 +1,178 @@
+/* Bloque: terminal (Fase 32) — mini terminal de andres.dev */
+.terminal {
+  --terminal-bg: #020815;
+  --terminal-text: #c9d6e6;
+  --terminal-muted: #6f7d92;
+  --terminal-ok: #2ee6a6;
+  --terminal-accent: #00e5ff;
+  --terminal-primary: #008cff;
+
+  width: min(460px, 100%);
+  overflow: hidden;
+  border: 1px solid rgb(0 140 255 / 0.35);
+  border-radius: var(--radius-lg);
+  background: var(--terminal-bg);
+  box-shadow: 0 24px 60px -24px rgb(0 140 255 / 0.55), 0 0 0 1px rgb(0 229 255 / 0.06) inset;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-align: left;
+  color: var(--terminal-text);
+  animation: terminal-in 420ms var(--ease-spring) both;
+}
+
+.terminal--compact {
+  font-size: 0.75rem;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgb(0 140 255 / 0.18);
+  background: rgb(0 140 255 / 0.06);
+}
+
+.terminal__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal__dot--red { background: #ff5f57; }
+.terminal__dot--yellow { background: #febc2e; }
+.terminal__dot--green { background: #28c840; }
+
+.terminal__title {
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 34px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--terminal-muted);
+}
+
+.terminal__body {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+
+.terminal--compact .terminal__body {
+  padding: 10px 12px;
+}
+
+/* Cada línea se escribe con steps() sobre su ancho en caracteres. */
+.terminal__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.4em;
+  margin: 0;
+  white-space: nowrap;
+  opacity: 0;
+  animation: terminal-show 1ms linear var(--delay) forwards;
+}
+
+.terminal__text {
+  display: inline-block;
+  overflow: hidden;
+  width: 0;
+  animation: terminal-type var(--duration) steps(var(--chars), end) var(--delay) forwards;
+}
+
+.terminal__line--cmd .terminal__text { color: var(--terminal-accent); }
+.terminal__line--ok .terminal__text { color: var(--terminal-ok); font-weight: 600; }
+.terminal__line--muted .terminal__text { color: var(--terminal-muted); }
+
+.terminal__check {
+  color: var(--terminal-ok);
+  opacity: 0;
+  animation: terminal-show 1ms linear calc(var(--delay) + var(--duration) + 120ms) forwards, terminal-pop 300ms var(--ease-spring) calc(var(--delay) + var(--duration) + 120ms) both;
+}
+
+/* Barra que se llena después de escribir la línea. */
+.terminal__progress {
+  position: relative;
+  flex: 1;
+  max-width: 120px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(0 140 255 / 0.15);
+}
+
+.terminal__progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--terminal-primary) 0 6px, var(--terminal-accent) 6px 8px);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: terminal-fill 700ms steps(10, end) calc(var(--delay) + var(--duration)) forwards;
+}
+
+.terminal__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--terminal-accent);
+  opacity: 0;
+  animation: terminal-show 1ms linear var(--delay) forwards, terminal-blink 1s steps(1) var(--delay) infinite;
+}
+
+@keyframes terminal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
+
+@keyframes terminal-show {
+  to { opacity: 1; }
+}
+
+@keyframes terminal-type {
+  to { width: calc(var(--chars) * 1ch); }
+}
+
+@keyframes terminal-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes terminal-pop {
+  from { transform: scale(0.3); }
+}
+
+@keyframes terminal-blink {
+  50% { background: transparent; }
+}
+
+/* Reducir movimiento: todo aparece de una vez, sin escribir ni parpadear. */
+@media (prefers-reduced-motion: reduce) {
+  .terminal,
+  .terminal__line,
+  .terminal__text,
+  .terminal__check,
+  .terminal__progress::after,
+  .terminal__cursor {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .terminal__text {
+    width: auto;
+  }
+
+  .terminal__progress::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Teléfono: letra un poco menor para que ninguna línea se corte. */
+@media (max-width: 420px) {
+  .terminal {
+    font-size: 0.75rem;
+  }
+
+  .terminal--compact {
+    font-size: 0.6875rem;
+  }
+}

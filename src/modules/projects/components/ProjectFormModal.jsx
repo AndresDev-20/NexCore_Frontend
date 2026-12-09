@@ -19,7 +19,7 @@ import { TechnologiesInput } from './TechnologiesInput';
 import '../Projects.css';
 
 const FIELDS = [
-  'name', 'category', 'description', 'priority', 'clientId', 'opportunityId', 'managerEmployeeId',
+  'name', 'category', 'description', 'priority', 'managerEmployeeId',
   'startDate', 'estimatedDeliveryDate', 'actualDeliveryDate', 'technologies', 'repositoryUrl', 'productionUrl',
   'developmentPrice', 'currencyCode',
 ];
@@ -94,8 +94,6 @@ function ProjectForm({ state, lookups, onCancel, onSaved }) {
       description: project?.description ?? initial.description ?? '',
       status: 'idea',
       priority: project?.priority ?? 'medium',
-      clientId: project?.client?.id ?? initial.clientId ?? '',
-      opportunityId: project?.opportunity?.id ?? initial.opportunityId ?? '',
       managerEmployeeId: project?.manager?.id ?? '',
       startDate: project?.startDate ?? '',
       estimatedDeliveryDate: project?.estimatedDeliveryDate ?? '',
@@ -111,9 +109,9 @@ function ProjectForm({ state, lookups, onCancel, onSaved }) {
   });
 
   register('technologies');
-  const [clientId, technologies, priceText, currencyCode] = useWatch({
+  const [technologies, priceText, currencyCode] = useWatch({
     control,
-    name: ['clientId', 'technologies', 'developmentPrice', 'currencyCode'],
+    name: ['technologies', 'developmentPrice', 'currencyCode'],
   });
   const currency = currencyCode || lookups.baseCurrency || 'COP';
   const parsedPrice = parseMoneyInput(priceText);
@@ -122,17 +120,6 @@ function ProjectForm({ state, lookups, onCancel, onSaved }) {
   const withCurrent = (options, current) =>
     current && !options.some((o) => o.value === current.value) ? [...options, current] : options;
 
-  const clientOptions = withCurrent(
-    [{ value: '', label: 'Sin cliente (producto propio)' }, ...lookups.clients.map((c) => ({ value: c.id, label: c.tradeName ? `${c.name} (${c.tradeName})` : c.name }))],
-    project?.client && { value: project.client.id, label: project.client.name }
-  );
-  const opportunityOptions = withCurrent(
-    [
-      { value: '', label: 'Sin oportunidad' },
-      ...lookups.wonOpportunities.filter((o) => !clientId || o.clientId === clientId).map((o) => ({ value: o.id, label: o.title })),
-    ],
-    project?.opportunity && { value: project.opportunity.id, label: project.opportunity.title }
-  );
   const managerOptions = withCurrent(
     [{ value: '', label: 'Sin responsable' }, ...lookups.employees.map((e) => ({ value: e.id, label: `${e.fullName} · ${e.position}` }))],
     project?.manager && { value: project.manager.id, label: project.manager.fullName }
@@ -222,37 +209,6 @@ function ProjectForm({ state, lookups, onCancel, onSaved }) {
       </section>
 
       <section className="project-form__section">
-        <h4 className="project-form__title">Origen</h4>
-        <div className="project-form__grid">
-          <Select
-            label="Cliente"
-            options={clientOptions}
-            disabled={!lookups.available && !project?.client}
-            error={errors.clientId?.message}
-            {...register('clientId', {
-              onChange: (event) => {
-                // Una oportunidad de otro cliente deja de aplicar.
-                const opportunity = lookups.wonOpportunities.find((o) => o.id === getValues('opportunityId'));
-                if (opportunity && opportunity.clientId !== event.target.value) setValue('opportunityId', '', { shouldDirty: true });
-              },
-            })}
-          />
-          <Select
-            label="Oportunidad ganada"
-            options={opportunityOptions}
-            hint={clientId ? 'Oportunidades ganadas de este cliente.' : 'Al elegirla se completa el cliente.'}
-            error={errors.opportunityId?.message}
-            {...register('opportunityId', {
-              onChange: (event) => {
-                const opportunity = lookups.wonOpportunities.find((o) => o.id === event.target.value);
-                if (opportunity && !getValues('clientId')) setValue('clientId', opportunity.clientId, { shouldDirty: true });
-              },
-            })}
-          />
-        </div>
-      </section>
-
-      <section className="project-form__section">
         <h4 className="project-form__title">Planificación</h4>
         <div className="project-form__grid">
           <Select
@@ -300,11 +256,11 @@ function ProjectForm({ state, lookups, onCancel, onSaved }) {
         {canSeeFinancial ? (
           <div className="project-form__grid">
             <Input
-              label="Precio de desarrollo"
+              label="Precio de lista"
               inputMode="decimal"
               suffix={currency}
               placeholder="0"
-              hint={parsedPrice ? `Se guardará como ${formatMoney(parsedPrice, currency)}.` : 'Valor total acordado. Las cuotas se registrarán en Finanzas.'}
+              hint={parsedPrice ? `Se guardará como ${formatMoney(parsedPrice, currency)}.` : 'Lo que vale el proyecto. Al venderlo a un cliente decides si le das este precio, un descuento o se lo regalas.'}
               error={errors.developmentPrice?.message}
               {...register('developmentPrice', {
                 validate: (value) => {

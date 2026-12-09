@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { endRequest, startRequest } from './activity';
 
 /**
  * Cliente HTTP único de NexCore.
@@ -95,6 +96,7 @@ export function refreshSession() {
 /* ------------------------------------------------------------------ */
 
 http.interceptors.request.use((config) => {
+  startRequest(config);
   if (accessToken && !config.headers.Authorization) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
@@ -132,8 +134,12 @@ const SESSION_ENDED_CODES = new Set([
 ]);
 
 http.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    endRequest(response.config);
+    return response;
+  },
   async (error) => {
+    endRequest(error.config);
     // Descargas (responseType blob): el error JSON llega como archivo; se lee para mostrar su mensaje.
     const body = error.response?.data;
     if (typeof Blob !== 'undefined' && body instanceof Blob && body.type.includes('json')) {

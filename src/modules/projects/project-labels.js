@@ -67,13 +67,12 @@ export const TECHNOLOGY_SUGGESTIONS = [
 
 /**
  * Datos iniciales del formulario de proyecto a partir de una oportunidad
- * ganada (nombre, cliente y, con permiso financiero, el valor como precio).
+ * ganada (nombre, descripción y, con permiso financiero, el valor como precio de lista).
  */
 export function projectFromOpportunity(opportunity, { canSeeFinancial }) {
   const initial = {
+    // Fase 32: el proyecto no lleva cliente; la venta a ese cliente se registra después.
     name: opportunity.title,
-    clientId: opportunity.client?.id ?? opportunity.clientId,
-    opportunityId: opportunity.id,
     description: opportunity.description ?? '',
   };
   if (canSeeFinancial && opportunity.estimatedAmount) {
@@ -93,3 +92,16 @@ export function isDeliveryLate(project, today) {
       project.status !== 'suspended'
   );
 }
+
+/** Compradores en una línea (Fase 32): «Sin ventas aún» · «Carlos» · «Carlos y 2 más». */
+export function buyersText(clients = []) {
+  if (!clients.length) return null;
+  return clients.length === 1 ? clients[0].name : `${clients[0].name} y ${clients.length - 1} más`;
+}
+
+/** Estados de una venta de proyecto (Fase 32). */
+export const SALE_STATUSES = {
+  in_progress: { label: 'En curso', tone: 'primary' },
+  delivered: { label: 'Entregada', tone: 'success' },
+  cancelled: { label: 'Cancelada', tone: 'danger' },
+};

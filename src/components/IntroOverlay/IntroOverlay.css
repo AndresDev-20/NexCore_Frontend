@@ -1,0 +1,148 @@
+/* Bloque: intro (Fase 32) — pantalla de entrada de andres.dev */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #04163a 0%, #000411 65%);
+  color: #f4f7fa;
+  cursor: pointer;
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
+}
+
+.intro--leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Cuadrícula de circuito que se desplaza lento al fondo. */
+.intro__grid {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(rgb(0 140 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 140 255 / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, #000 0%, transparent 60%);
+  animation: intro-grid 18s linear infinite;
+}
+
+.intro__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(0 140 255 / 0.28), transparent 65%);
+  filter: blur(20px);
+  animation: intro-pulse 3s var(--ease-in-out) infinite;
+}
+
+.intro__terminal {
+  position: relative;
+}
+
+.intro__brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  animation: intro-brand 700ms var(--ease-spring) var(--logo-delay) forwards;
+}
+
+.intro__mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 28%;
+  box-shadow: 0 0 40px rgb(0 229 255 / 0.45);
+  animation: intro-spin-in 800ms var(--ease-spring) var(--logo-delay) both;
+}
+
+.intro__name {
+  display: flex;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.intro__name > span {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-letter 420ms var(--ease-spring) calc(var(--logo-delay) + 120ms + var(--i) * 55ms) forwards;
+}
+
+.intro__name--core {
+  color: #00b4ff;
+  text-shadow: 0 0 18px rgb(0 180 255 / 0.6);
+}
+
+.intro__by {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a8b3c2;
+}
+
+.intro__by strong {
+  color: #00e5ff;
+}
+
+.intro__skip {
+  position: absolute;
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(168 179 194 / 0.6);
+  animation: intro-blink 2s var(--ease-in-out) infinite;
+}
+
+@keyframes intro-grid {
+  to { transform: translate(44px, 44px); }
+}
+
+@keyframes intro-pulse {
+  50% { transform: scale(1.12); opacity: 0.7; }
+}
+
+@keyframes intro-brand {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-spin-in {
+  from { transform: rotate(-90deg) scale(0.4); }
+}
+
+@keyframes intro-letter {
+  from { opacity: 0; transform: translateY(10px) scale(0.8); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes intro-blink {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__grid,
+  .intro__glow,
+  .intro__skip,
+  .intro__mark,
+  .intro__brand,
+  .intro__name > span {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -9,8 +9,8 @@
  * status de tarea: 'approved' | 'review' (entregada, esperando aprobación) | 'pending'
  */
 export const DEV_PROGRESS = {
-  updatedOn: '2026-11-29',
-  currentPhase: 30,
+  updatedOn: '2026-12-09',
+  currentPhase: 32,
   phases: [
     { number: 1, layer: 'Backend', title: 'Fundaciones', status: 'approved' },
     { number: 2, layer: 'Frontend', title: 'Sistema de diseño y layout', status: 'approved' },
@@ -168,7 +168,7 @@ export const DEV_PROGRESS = {
       number: 30,
       layer: 'Ambos',
       title: 'Endurecimiento, pruebas integrales y despliegue',
-      status: 'current',
+      status: 'pending',
       tasks: [
         { id: '30.1', title: 'Revisión de seguridad integral', status: 'review' },
         { id: '30.2', title: 'Registros, salud y configuración de producción', status: 'pending' },
@@ -177,6 +177,42 @@ export const DEV_PROGRESS = {
         { id: '30.5', title: 'Pruebas del frontend', status: 'pending' },
         { id: '30.6', title: 'Paquete de despliegue (Nginx, PM2, guía)', status: 'pending' },
         { id: '30.7', title: 'Regresión final y entrega', status: 'pending' },
+      ],
+    },
+    {
+      number: 31,
+      layer: 'Ambos',
+      title: 'Gastos: personales y del negocio',
+      // En pausa (2026-12-08): se retoma al cerrar la Fase 32.
+      status: 'pending',
+      tasks: [
+        { id: '31.1', title: 'Gastos personales (backend)', status: 'approved' },
+        { id: '31.2', title: 'Pantalla de gastos', status: 'review' },
+        { id: '31.3', title: 'Reportes, verificación y despliegue', status: 'pending' },
+      ],
+    },
+    {
+      number: 32,
+      layer: 'Ambos',
+      title: 'Ventas de proyectos y mensualidades',
+      status: 'current',
+      tasks: [
+        { id: '32.1', title: 'Ventas de proyectos (backend)', status: 'approved' },
+        { id: '32.2', title: 'Utilidad = lo cobrado', status: 'approved' },
+        { id: '32.3', title: 'Pantallas de ventas', status: 'approved' },
+        { id: '32.4', title: 'Animaciones andres.dev', status: 'approved' },
+        { id: '32.5', title: 'Verificación y despliegue', status: 'pending' },
+      ],
+    },
+    {
+      number: 33,
+      layer: 'Frontend',
+      title: 'NexCore 100 % responsivo',
+      status: 'approved',
+      tasks: [
+        { id: '33.1', title: 'Componentes base responsivos', status: 'approved' },
+        { id: '33.2', title: 'Módulo por módulo', status: 'approved' },
+        { id: '33.3', title: 'Tablet, escritorio y verificación', status: 'approved' },
       ],
     },
   ],

@@ -36,7 +36,9 @@
 }
 
 .tsk-toolbar__views > .segmented {
-  min-width: max-content;
+  /* Fase 33: el selector se desplaza por sí mismo, con desvanecido en el borde. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Bloque: tsk-filters */
@@ -1073,7 +1075,9 @@
 }
 
 .tsk-totals__scroll > .segmented {
-  min-width: max-content;
+  /* Fase 33: el selector se desplaza por sí mismo, con desvanecido en el borde. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tsk-totals__row {
@@ -1499,3 +1503,8 @@
 .tsk-project__list li > .tsk-project__over {
   color: var(--color-warning);
 }
+
+/* Fase 33: desvanecido en el borde cuando hay más columnas a ese lado. */
+.tsk-board[data-fade='end'] { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.tsk-board[data-fade='start'] { mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.tsk-board[data-fade='both'] { mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }

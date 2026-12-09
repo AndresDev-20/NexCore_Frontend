@@ -26,6 +26,7 @@ import { VendorsPage } from '../modules/finance/pages/VendorsPage';
 import { DocumentsPage } from '../modules/finance/pages/DocumentsPage';
 import { DocumentDetailPage } from '../modules/finance/pages/DocumentDetailPage';
 import { PaymentsPage } from '../modules/finance/pages/PaymentsPage';
+import { ExpensesPage } from '../modules/finance/pages/ExpensesPage';
 import { PaymentDetailPage } from '../modules/finance/pages/PaymentDetailPage';
 import { ProjectDetailPage } from '../modules/projects/pages/ProjectDetailPage';
 import { InfrastructureLayout } from '../modules/infrastructure/pages/InfrastructureLayout';
@@ -170,6 +171,7 @@ const financeRoute = (item) => ({
     { path: 'receivables/:id', element: <DocumentDetailPage kind="receivable" />, handle: { title: 'Cuenta por cobrar', section: item.section } },
     { path: 'payables', element: <DocumentsPage kind="payable" />, handle: { title: 'Cuentas por pagar', section: item.section } },
     { path: 'payables/:id', element: <DocumentDetailPage kind="payable" />, handle: { title: 'Cuenta por pagar', section: item.section } },
+    { path: 'expenses', element: <ExpensesPage />, handle: { title: 'Gastos', section: item.section } },
     { path: 'payments', element: <PaymentsPage />, handle: { title: 'Pagos', section: item.section } },
     { path: 'payments/:id', element: <PaymentDetailPage />, handle: { title: 'Pago', section: item.section } },
     { path: 'accounts', element: <AccountsPage />, handle: { title: 'Cuentas', section: item.section } },

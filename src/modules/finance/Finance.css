@@ -37,7 +37,9 @@
 }
 
 .finance-toolbar__period > .segmented {
-  min-width: max-content;
+  /* Fase 33: el selector se desplaza por sí mismo, con desvanecido en el borde. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .finance-toolbar__range {
@@ -384,5 +386,22 @@
   .finance-accounts__totals {
     justify-content: flex-start;
     padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* Fase 31: recibido, pagado, retiros y flujo de caja */
+.finance-kpis__grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .finance-kpis__grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .finance-kpis__grid--four {
+    grid-template-columns: 1fr;
   }
 }

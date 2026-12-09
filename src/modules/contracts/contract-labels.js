@@ -42,6 +42,8 @@ export const SERVICE_CYCLES = {
   quarterly: { label: 'Trimestral', short: '/trimestre', months: 3 },
   semiannual: { label: 'Semestral', short: '/semestre', months: 6 },
   annual: { label: 'Anual', short: '/año', months: 12 },
+  // Fase 32: hosting y mantenimiento que se renueva cada 2 años.
+  biennial: { label: 'Cada 2 años', short: '/2 años', months: 24 },
 };
 
 /** "Termina en 12 días" · "Terminó hace 3 días" · "Termina hoy" */

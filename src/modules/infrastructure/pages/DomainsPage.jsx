@@ -21,6 +21,7 @@ import { DomainFormModal } from '../components/DomainFormModal';
 import { DOMAIN_STATUSES, EXPIRED_DOMAIN, daysLeftText, daysLeftTone, priceText } from '../infrastructure-labels';
 import { useInfrastructureLookups } from '../hooks/useInfrastructureLookups';
 import { sslDaysText, sslStatusOf } from '../monitoring/monitoring-labels';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 const UPCOMING_DAYS = 60;
@@ -260,7 +261,7 @@ export function DomainsPage() {
       </div>
 
       <Card flush>
-        <div className="infra-filters">
+        <FilterBar className="infra-filters" activeCount={[filters.projectId, filters.clientId, filters.serverId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar dominio"
@@ -274,7 +275,7 @@ export function DomainsPage() {
           <Select aria-label="Proyecto" placeholder="Cualquier proyecto" options={projectOptions} value={filters.projectId} onChange={setFilter('projectId')} />
           <Select aria-label="Cliente" placeholder="Cualquier cliente" options={clientOptions} value={filters.clientId} onChange={setFilter('clientId')} />
           <Select aria-label="Servidor" placeholder="Cualquier servidor" options={serverOptions} value={filters.serverId} onChange={setFilter('serverId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Dominios"
           columns={columns}

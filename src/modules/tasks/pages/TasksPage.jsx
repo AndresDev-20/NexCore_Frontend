@@ -17,6 +17,7 @@ import { formatDateOnly } from '../../../utils/format';
 import { TaskFormModal } from '../components/TaskFormModal';
 import { useTaskLookups } from '../hooks/useTaskLookups';
 import { OPEN_STATUSES, TASK_PRIORITIES, TASK_STATUSES, hoursText, priorityOptions } from '../task-labels';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 20;
 
@@ -165,7 +166,7 @@ export function TasksPage() {
       </div>
 
       <Card flush>
-        <div className="tsk-filters">
+        <FilterBar className="tsk-filters" activeCount={[filters.projectId, filters.priority, filters.assigneeEmployeeId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por título"
@@ -188,7 +189,7 @@ export function TasksPage() {
           />
           <Select aria-label="Prioridad" placeholder="Cualquier prioridad" options={priorityOptions} value={filters.priority} onChange={setFilter('priority')} />
           <Select aria-label="Responsable" placeholder="Cualquier responsable" options={assigneeOptions} value={filters.assigneeEmployeeId} onChange={setFilter('assigneeEmployeeId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Tareas"
           columns={columns}

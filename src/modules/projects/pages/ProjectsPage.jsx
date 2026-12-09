@@ -9,6 +9,7 @@ import { EmptyState } from '../../../components/EmptyState/EmptyState';
 import { Input } from '../../../components/Form/Input';
 import { Select } from '../../../components/Form/Select';
 import { Pagination } from '../../../components/DataTable/Pagination';
+import { FilterPanel } from '../../../components/FilterPanel/FilterPanel';
 import { Segmented } from '../../../components/Segmented/Segmented';
 import { Skeleton } from '../../../components/Skeleton/Skeleton';
 import { Switch } from '../../../components/Switch/Switch';
@@ -21,7 +22,7 @@ import { formatDateOnly, formatMoney } from '../../../utils/format';
 import { ProjectFormModal } from '../components/ProjectFormModal';
 import { ProjectPriority, ProjectStatus, TechTags } from '../components/ProjectBits';
 import { useProjectLookups } from '../hooks/useProjectLookups';
-import { PROJECT_PRIORITIES, PROJECT_STATUSES, STATUS_ORDER, categoryLabel, isDeliveryLate } from '../project-labels';
+import { PROJECT_PRIORITIES, PROJECT_STATUSES, STATUS_ORDER, buyersText, categoryLabel, isDeliveryLate } from '../project-labels';
 import '../Projects.css';
 
 const PAGE_SIZE = 15;
@@ -117,15 +118,16 @@ export function ProjectsPage() {
   const openEdit = (project) => canUpdate && !project.isArchived && setFormState({ mode: 'edit', project });
   const openDetail = (project) => navigate(`/projects/${project.id}`);
 
+  // Fase 32: un proyecto se vende a varios clientes.
   const clientCell = (project) =>
-    project.client ? (
-      <span className="project-cell__client">
+    project.clients?.length ? (
+      <span className="project-cell__client" title={project.clients.map((c) => c.name).join(', ')}>
         <Building2 aria-hidden="true" />
-        {project.client.name}
+        {buyersText(project.clients)}
       </span>
     ) : (
       <span className="project-cell__own">
-        <Sparkles aria-hidden="true" /> Producto propio
+        <Sparkles aria-hidden="true" /> Sin ventas aún
       </span>
     );
 
@@ -299,7 +301,10 @@ export function ProjectsPage() {
               onChange={setView}
             />
           </div>
-          <div className="project-filters__row project-filters__row--secondary">
+          <FilterPanel
+            className="project-filters__row project-filters__row--secondary"
+            activeCount={[status, clientId, managerId, priority].filter(Boolean).length + (archived ? 1 : 0)}
+          >
           <Select
             aria-label="Filtrar por estado"
             value={status}
@@ -332,7 +337,7 @@ export function ProjectsPage() {
             <Switch checked={archived} label="Ver archivados" onChange={resetPage(setArchived)} />
             <span>Archivados</span>
           </label>
-          </div>
+          </FilterPanel>
         </div>
 
         {view === 'table' ? (

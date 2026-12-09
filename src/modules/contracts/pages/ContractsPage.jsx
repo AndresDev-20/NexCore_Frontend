@@ -19,6 +19,7 @@ import { RecurringRevenueKpis } from '../components/RecurringRevenueKpis';
 import { CONTRACT_STATUSES, CONTRACT_TYPES, contractType, daysText, daysTone } from '../contract-labels';
 import { useContractLookups } from '../hooks/useContractLookups';
 import { ReportLinks } from '../../reports/components/ReportLinks';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -192,7 +193,7 @@ export function ContractsPage() {
       )}
 
       <Card flush>
-        <div className="ctr-filters">
+        <FilterBar className="ctr-filters" activeCount={[filters.clientId, filters.type, filters.ownerUserId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por código o título"
@@ -212,7 +213,7 @@ export function ContractsPage() {
             onChange={setFilter('type')}
           />
           <Select aria-label="Responsable" placeholder="Cualquier responsable" options={ownerOptions} value={filters.ownerUserId} onChange={setFilter('ownerUserId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Contratos"
           columns={columns}

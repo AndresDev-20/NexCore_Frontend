@@ -19,6 +19,7 @@ import { errorMessage } from '../../../utils/errors';
 import { CLIENT_SOURCES, CLIENT_STATUSES, formatTaxId } from '../client-labels';
 import { ClientFormModal } from '../components/ClientFormModal';
 import { useCrmOptions } from '../hooks/useCrmOptions';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 const STATUS_KEYS = ['prospect', 'client', 'inactive'];
@@ -259,7 +260,7 @@ export function ClientsPage() {
       </div>
 
       <Card flush className="crm-card">
-        <div className="client-filters">
+        <FilterBar className="client-filters" activeCount={[owner, source, archived].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por nombre, identificación, correo o ciudad"
@@ -283,7 +284,7 @@ export function ClientsPage() {
             <Switch checked={archived} label="Ver archivados" onChange={resetPage(setArchived)} />
             <span>Ver archivados</span>
           </label>
-        </div>
+        </FilterBar>
 
         <DataTable
           caption={archived ? 'Clientes archivados' : 'Clientes y prospectos'}

@@ -37,7 +37,9 @@
 }
 
 .crm-toolbar__filter > .segmented {
-  min-width: max-content;
+  /* Fase 33: el selector se desplaza por sí mismo, con desvanecido en el borde. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Bloque: client-filters */

@@ -34,6 +34,9 @@ import { ProjectTasksCard } from '../../tasks/components/ProjectTasksCard';
 import { RelatedDocumentsCard } from '../../documents/components/RelatedDocumentsCard';
 import { ReportLinks } from '../../reports/components/ReportLinks';
 import { AuditHistoryCard } from '../../settings/components/audit/AuditHistoryCard';
+import { ProjectSalesCard } from '../components/ProjectSalesCard';
+import { SaleDetailModal } from '../components/SaleDetailModal';
+import { SellProjectModal } from '../components/SellProjectModal';
 
 const DAY = 86_400_000;
 
@@ -62,6 +65,9 @@ export function ProjectDetailPage() {
   const [editing, setEditing] = useState(false);
   const [changingStatus, setChangingStatus] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  // Fase 32: vender el proyecto y ver cada venta.
+  const [selling, setSelling] = useState(false);
+  const [saleId, setSaleId] = useState(null);
 
   const load = useCallback(
     () =>
@@ -147,17 +153,23 @@ export function ProjectDetailPage() {
             <h3 className="project-hero__name">{project.name}</h3>
             <p className="project-hero__sub">
               <ProjectStatus status={project.status} />
-              {project.client ? (
-                <Link to={`/clients/${project.client.id}`} className="project-hero__client">
-                  <Building2 aria-hidden="true" />
-                  {project.client.name}
-                </Link>
+              {project.clients?.length ? (
+                project.clients.length === 1 ? (
+                  <Link to={`/clients/${project.clients[0].id}`} className="project-hero__client">
+                    <Building2 aria-hidden="true" />
+                    {project.clients[0].name}
+                  </Link>
+                ) : (
+                  <a href="#ventas" className="project-hero__client">
+                    <Building2 aria-hidden="true" />
+                    {project.clients.length} clientes
+                  </a>
+                )
               ) : (
                 <span className="project-cell__own">
-                  <Sparkles aria-hidden="true" /> Producto propio
+                  <Sparkles aria-hidden="true" /> Sin ventas aún
                 </span>
               )}
-              {project.opportunity && <span className="project-hero__origin">Origen: {project.opportunity.title}</span>}
             </p>
           </div>
           <div className="project-hero__actions">
@@ -224,7 +236,7 @@ export function ProjectDetailPage() {
           </div>
           {can('projects.financial') && (
             <div>
-              <dt>Precio de desarrollo</dt>
+              <dt>Precio de lista</dt>
               <dd>
                 <Wallet aria-hidden="true" />
                 {project.developmentPrice ? formatMoney(project.developmentPrice, project.currencyCode) : 'Sin definir'}
@@ -270,6 +282,15 @@ export function ProjectDetailPage() {
               </div>
             </div>
           </Card>
+          {can('projects.financial') && (
+            <ProjectSalesCard
+              project={project}
+              canSell={can('projects.sell') && !archived}
+              refreshKey={refreshKey}
+              onSell={() => setSelling(true)}
+              onOpen={(sale) => setSaleId(sale.id)}
+            />
+          )}
           <ProjectMilestones project={project} canEdit={canUpdate} refreshKey={refreshKey} onChanged={refreshAll} />
           <ProjectVersions project={project} canEdit={canUpdate} refreshKey={refreshKey} onChanged={refreshAll} />
         </div>
@@ -336,6 +357,18 @@ export function ProjectDetailPage() {
         onConfirm={confirmArchive}
         onClose={() => setArchiveOpen(false)}
       />
+      <SellProjectModal
+        project={project}
+        open={selling}
+        onClose={() => setSelling(false)}
+        onSaved={(sale) => {
+          setSelling(false);
+          toast.success(`${sale.code}: ${sale.client?.name}${sale.isGift ? ' (regalo)' : ''}. ${sale.payments.installments ? `${sale.payments.installments} cuota${sale.payments.installments === 1 ? '' : 's'} por cobrar.` : ''}`, { title: 'Venta registrada' });
+          refreshAll();
+          setSaleId(sale.id);
+        }}
+      />
+      <SaleDetailModal saleId={saleId} onClose={() => setSaleId(null)} onChanged={refreshAll} />
     </div>
   );
 }

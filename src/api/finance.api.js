@@ -210,3 +210,27 @@ export async function getProjectFinanceSummary(projectId) {
   const response = await http.get(`/finance/projects/${projectId}/summary`);
   return response.data.data;
 }
+
+/* ---------------- Gastos personales: retiros del dueño (Fase 31) ---------------- */
+
+/** params: { page, limit, dateFrom, dateTo, accountId, categoryId, status, search, includeReversals } → { rows, meta: { …paginación, totals } } */
+export async function listWithdrawals(params) {
+  const response = await http.get('/owner-withdrawals', { params });
+  return { rows: response.data.data, meta: response.data.meta };
+}
+
+export async function getWithdrawal(id) {
+  const response = await http.get(`/owner-withdrawals/${id}`);
+  return response.data.data;
+}
+
+/** data: { financialAccountId, categoryId, amount, description, withdrawalDate?, notes?, exchangeRate? } → el retiro con `warnings` */
+export async function createWithdrawal(data) {
+  const response = await http.post('/owner-withdrawals', data);
+  return response.data.data;
+}
+
+export async function voidWithdrawal(id, reason) {
+  const response = await http.post(`/owner-withdrawals/${id}/void`, { reason });
+  return response.data.data;
+}

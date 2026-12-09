@@ -19,6 +19,7 @@ import { TemporaryPasswordModal } from '../components/users/TemporaryPasswordMod
 import { UserFormModal } from '../components/users/UserFormModal';
 import '../components/users/Users.css';
 import './SettingsLayout.css';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -192,7 +193,7 @@ export function UsersPage() {
         )
       }
     >
-      <div className="user-filters">
+      <FilterBar className="user-filters" activeCount={[role, status].filter(Boolean).length}>
         <Input
           icon={Search}
           placeholder="Buscar por nombre, usuario o correo"
@@ -219,7 +220,7 @@ export function UsersPage() {
             { value: 'inactive', label: 'Inactivos' },
           ]}
         />
-      </div>
+      </FilterBar>
 
       <DataTable
         caption="Usuarios de NexCore"

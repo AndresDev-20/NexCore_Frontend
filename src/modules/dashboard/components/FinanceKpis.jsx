@@ -1,5 +1,5 @@
 import {
-  ArrowDownLeft, ArrowUpRight, Building2, FileText, HandCoins, Landmark, Percent, Receipt, Repeat, Server, TrendingUp, Wallet,
+  ArrowDownLeft, ArrowUpRight, Building2, FileText, HandCoins, Landmark, Percent, Receipt, Repeat, Server, TrendingUp, User, Wallet,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Alert } from '../../../components/Alert/Alert';
@@ -44,11 +44,11 @@ function SectionHeader({ id, title, subtitle }) {
 
 /* ----------------------------- el mes en curso ----------------------------- */
 
-/** Facturado, causado, utilidad y margen; recibido, pagado y flujo neto, frente al mes anterior. */
+/** Facturado, causado, utilidad y margen; recibido, pagado, retiros y flujo neto, frente al mes anterior. */
 export function MonthFinanceKpis({ finance }) {
   const currency = finance.baseCurrency;
   const money = (value) => formatMoney(value, currency);
-  const { invoiced, incurred, profit, margin, received, paid, netCashFlow } = finance;
+  const { invoiced, incurred, profit, margin, received, paid, withdrawals, netCashFlow } = finance;
   const previous = `vs. ${periodText(finance.previousPeriod)}`;
 
   return (
@@ -60,7 +60,7 @@ export function MonthFinanceKpis({ finance }) {
       />
       <div className="dash-groups">
         <div className="dash-group">
-          <p className="dash-group__heading">Lo facturado y lo causado · sin IVA</p>
+          <p className="dash-group__heading">Facturado, causado y utilidad · sin IVA</p>
           <KpiGrid count={4}>
             <LinkedKpi to="/finance/receivables" title="Ver cuentas por cobrar" label="Facturado" icon={FileText}
               value={money(invoiced.current)} trend={moneyTrend(invoiced.current, invoiced.previous, currency)} hint={previous} />
@@ -68,23 +68,28 @@ export function MonthFinanceKpis({ finance }) {
               value={money(incurred.current)} trend={moneyTrend(incurred.current, incurred.previous, currency, { goodWhenUp: false })} hint={previous} />
             <LinkedKpi to="/finance" title="Ver resumen financiero" label="Utilidad" icon={TrendingUp}
               tone={isBelowZero(profit.current) ? 'danger' : 'success'}
-              value={money(profit.current)} trend={moneyTrend(profit.current, profit.previous, currency)} hint="Facturado − causado. No es dinero disponible" />
+              value={money(profit.current)} trend={moneyTrend(profit.current, profit.previous, currency)} hint={finance.collected ? `Cobrado ${formatMoney(finance.collected.current, currency, { compact: true })} − pagado ${formatMoney(finance.spent.current, currency, { compact: true })}. No es dinero disponible` : 'Cobrado − pagado. No es dinero disponible'} />
             <LinkedKpi to="/finance" title="Ver resumen financiero" label="Margen" icon={Percent}
               tone={margin.current === null ? 'neutral' : isBelowZero(margin.current, 4) ? 'danger' : 'success'}
               value={marginText(margin.current)} trend={marginTrend(margin.current, margin.previous) ?? undefined}
-              hint={margin.current === null ? 'Sin facturación este mes' : 'Utilidad ÷ facturado'} />
+              hint={margin.current === null ? 'Sin cobros este mes' : 'Utilidad ÷ lo cobrado'} />
           </KpiGrid>
         </div>
         <div className="dash-group">
           <p className="dash-group__heading">El dinero que se movió</p>
-          <KpiGrid count={3}>
+          <KpiGrid count={withdrawals ? 4 : 3}>
             <LinkedKpi to="/finance/payments" title="Ver pagos" label="Recibido" icon={ArrowDownLeft} tone="success"
               value={money(received.current)} trend={moneyTrend(received.current, received.previous, currency)} hint="Entró de clientes" />
             <LinkedKpi to="/finance/payments" title="Ver pagos" label="Pagado" icon={ArrowUpRight} tone="warning"
               value={money(paid.current)} trend={moneyTrend(paid.current, paid.previous, currency, { goodWhenUp: false })} hint="Salió a proveedores" />
+            {withdrawals && (
+              <LinkedKpi to="/finance/expenses" title="Ver gastos" label="Retiros personales" icon={User}
+                value={money(withdrawals.current)} trend={moneyTrend(withdrawals.current, withdrawals.previous, currency, { goodWhenUp: false })}
+                hint="Gastos personales del dueño. No bajan la utilidad" />
+            )}
             <LinkedKpi to="/finance" title="Ver resumen financiero" label="Flujo neto" icon={Wallet}
               tone={isBelowZero(netCashFlow.current) ? 'danger' : 'primary'}
-              value={money(netCashFlow.current)} trend={moneyTrend(netCashFlow.current, netCashFlow.previous, currency)} hint="Recibido − pagado" />
+              value={money(netCashFlow.current)} trend={moneyTrend(netCashFlow.current, netCashFlow.previous, currency)} hint={withdrawals ? 'Recibido − pagado − retiros' : 'Recibido − pagado'} />
           </KpiGrid>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, ArrowDownLeft, ArrowUpRight, FileText, Info, Receipt, RefreshCw, TrendingUp, Wallet } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowDownLeft, ArrowUpRight, FileText, Info, Receipt, RefreshCw, TrendingUp, User, Wallet } from 'lucide-react';
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { getAccountBalances, getFinanceSummary } from '../../../api/finance.api';
 import { Alert } from '../../../components/Alert/Alert';
@@ -126,23 +126,24 @@ export function FinanceSummaryPage() {
         <>
           <section className="finance-kpis" aria-label="Indicadores del período">
             <div className="finance-kpis__group">
-              <p className="finance-kpis__heading">Lo facturado y lo causado</p>
+              <p className="finance-kpis__heading">Facturado, causado y utilidad</p>
               <div className="finance-kpis__grid">
                 <KpiCard label="Facturado" icon={FileText} loading={loading} value={summary && money(summary.invoiced.subtotal)}
                   hint={summary ? `${summary.invoiced.documents} cuenta${summary.invoiced.documents === 1 ? '' : 's'} por cobrar · sin IVA` : 'Sin IVA'} />
                 <KpiCard label="Causado" icon={Receipt} tone="warning" loading={loading} value={summary && money(summary.incurred.subtotal)}
                   hint={summary ? `${summary.incurred.documents} cuenta${summary.incurred.documents === 1 ? '' : 's'} por pagar · sin IVA` : 'Sin IVA'} />
                 <KpiCard label="Utilidad" icon={TrendingUp} tone={summary && isNegative(summary.profit) ? 'danger' : 'success'} loading={loading}
-                  value={summary && money(summary.profit)} hint="Facturado − causado. No es dinero disponible" />
+                  value={summary && money(summary.profit)} hint={summary?.collected ? `Cobrado ${money(summary.collected)} − pagado ${money(summary.spent)}, sin IVA. No es dinero disponible` : 'Cobrado − pagado, sin IVA'} />
               </div>
             </div>
             <div className="finance-kpis__group">
               <p className="finance-kpis__heading">El dinero que se movió</p>
-              <div className="finance-kpis__grid">
+              <div className="finance-kpis__grid finance-kpis__grid--four">
                 <KpiCard label="Recibido" icon={ArrowDownLeft} tone="success" loading={loading} value={summary && money(summary.received)} hint="Entró de clientes" />
                 <KpiCard label="Pagado" icon={ArrowUpRight} tone="warning" loading={loading} value={summary && money(summary.paid)} hint="Salió a proveedores" />
+                <KpiCard label="Retiros personales" icon={User} tone="primary" loading={loading} value={summary && money(summary.withdrawals)} hint="Gastos personales del dueño. No bajan la utilidad" />
                 <KpiCard label="Flujo de caja" icon={Activity} tone={summary && isNegative(summary.netCashFlow) ? 'danger' : 'primary'} loading={loading}
-                  value={summary && money(summary.netCashFlow)} hint="Recibido − pagado" />
+                  value={summary && money(summary.netCashFlow)} hint="Recibido − pagado − retiros" />
               </div>
             </div>
           </section>

@@ -19,6 +19,7 @@ import { AllocationBar } from '../components/AllocationBar';
 import { ServerFormModal } from '../components/ServerFormModal';
 import { ASSET_STATUSES, SERVER_KINDS, daysLeftText, daysLeftTone, priceText } from '../infrastructure-labels';
 import { useInfrastructureLookups } from '../hooks/useInfrastructureLookups';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -167,7 +168,7 @@ export function ServersPage() {
       </div>
 
       <Card flush>
-        <div className="infra-filters">
+        <FilterBar className="infra-filters" activeCount={[filters.kind, filters.vendorId, filters.projectId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por nombre, hostname o IP"
@@ -187,7 +188,7 @@ export function ServersPage() {
           />
           <Select aria-label="Proveedor" placeholder="Todos los proveedores" options={vendorOptions} value={filters.vendorId} onChange={setFilter('vendorId')} />
           <Select aria-label="Proyecto" placeholder="Cualquier proyecto" options={projectOptions} value={filters.projectId} onChange={setFilter('projectId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Servidores"
           columns={columns}

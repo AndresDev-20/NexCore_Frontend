@@ -64,6 +64,7 @@ export function ReportTable({ report }) {
                 {columns.map((column, i) => (
                   <td
                     key={column.key}
+                    data-label={i === 0 ? undefined : column.label}
                     className={[isNumericColumn(column) && 'rpt-table__num', isNegativeCell(column, row) && 'rpt-table__neg', i === 0 && 'rpt-table__first'].filter(Boolean).join(' ') || undefined}
                   >
                     {cellText(column, row, baseCurrency)}
@@ -79,7 +80,7 @@ export function ReportTable({ report }) {
                   const value = totals[column.key];
                   const empty = value === null || value === undefined || value === '';
                   return (
-                    <td key={column.key} className={[isNumericColumn(column) && 'rpt-table__num', isNegativeCell(column, totals) && 'rpt-table__neg', i === 0 && 'rpt-table__first'].filter(Boolean).join(' ') || undefined}>
+                    <td key={column.key} data-label={i === 0 ? undefined : column.label} className={[isNumericColumn(column) && 'rpt-table__num', isNegativeCell(column, totals) && 'rpt-table__neg', i === 0 && 'rpt-table__first'].filter(Boolean).join(' ') || undefined}>
                       {empty ? '' : column.type === 'text' || column.type === 'month' ? String(value) : cellText(column, totals, baseCurrency)}
                     </td>
                   );

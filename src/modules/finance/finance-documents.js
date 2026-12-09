@@ -26,9 +26,9 @@ export const DOCUMENT_KINDS = {
     paidLabel: 'Recibido',
     balanceLabel: 'Por cobrar',
     emptyText: 'Registra lo que los clientes le deben a Nexoon: anticipos, entregas, mantenimientos.',
-    /** Proyectos que se pueden elegir: del mismo cliente o internos. */
-    projectFilter: (project, partyId) => !project.clientId || project.clientId === partyId,
-    projectHint: 'Del mismo cliente o un producto propio.',
+    /** Proyectos que se pueden elegir: los que el cliente compró (Fase 32; el backend lo exige). */
+    projectFilter: (project, partyId) => (project.clientIds ?? []).includes(partyId),
+    projectHint: 'Solo los proyectos que este cliente compró.',
   },
   payable: {
     kind: 'payable',

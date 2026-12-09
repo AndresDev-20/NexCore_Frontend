@@ -631,6 +631,7 @@
   .pipeline-board {
     grid-template-columns: repeat(4, minmax(78vw, 1fr));
     align-items: start;
+    scroll-snap-type: x mandatory;
   }
 
   .pipeline-column {
@@ -646,3 +647,8 @@
     flex-wrap: wrap;
   }
 }
+
+/* Fase 33: desvanecido en el borde cuando hay más columnas a ese lado. */
+.pipeline-board[data-fade='end'] { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.pipeline-board[data-fade='start'] { mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.pipeline-board[data-fade='both'] { mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }

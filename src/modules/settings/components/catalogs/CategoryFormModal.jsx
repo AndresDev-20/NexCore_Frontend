@@ -12,9 +12,10 @@ import { applyServerErrors, dirtyValues } from '../../../../utils/forms';
 
 const TYPES = [
   { value: 'income', label: 'Ingreso' },
-  { value: 'expense', label: 'Gasto' },
+  { value: 'expense', label: 'Gasto del negocio' },
+  { value: 'personal', label: 'Gasto personal' },
 ];
-const TYPE_LABEL = { income: 'ingreso', expense: 'gasto' };
+const TYPE_LABEL = { income: 'ingreso', expense: 'gasto del negocio', personal: 'gasto personal' };
 
 /**
  * state:

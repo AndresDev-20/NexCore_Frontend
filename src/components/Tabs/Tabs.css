@@ -15,6 +15,25 @@
   display: none;
 }
 
+/* Fase 33: desvanecido en el borde cuando hay más pestañas a ese lado. */
+.tabs__list[data-fade='end'] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+
+.tabs__list[data-fade='start'] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+
+.tabs__list[data-fade='both'] {
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+@media (max-width: 640px) {
+  .tabs__link {
+    padding: 0 var(--space-3);
+  }
+}
+
 .tabs__link {
   flex-shrink: 0;
   display: inline-flex;

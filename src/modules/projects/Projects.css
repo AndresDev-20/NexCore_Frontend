@@ -564,19 +564,27 @@
 }
 
 @media (max-width: 760px) {
-  /* Una sola fila que se desplaza en horizontal: no ocupa media pantalla. */
+  /* Fase 33: cuadrícula compacta de 4 (los 8 estados en dos filas, sin desplazamiento). */
   .project-summary {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 112px;
-    overflow-x: auto;
-    padding-bottom: var(--space-1);
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
   }
 
   .project-summary__item {
-    scroll-snap-align: start;
+    padding: var(--space-2);
+    border-bottom-width: 2px;
+  }
+
+  .project-summary__count {
+    font-size: var(--text-lg);
+  }
+
+  .project-summary__label {
+    display: block;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .project-filters {

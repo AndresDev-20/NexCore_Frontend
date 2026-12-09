@@ -79,13 +79,13 @@ function ContractForm({ state, lookups, onCancel, onSaved }) {
   const [clientId, autoRenew, startDate, contractValue, currencyCode] = useWatch({ control, name: ['clientId', 'autoRenew', 'startDate', 'contractValue', 'currencyCode'] });
   const parsedValue = parseMoneyInput(contractValue);
 
-  // Solo los proyectos del cliente elegido (el backend lo exige).
-  const projects = lookups.projects.filter((p) => p.clientId && p.clientId === clientId && (!p.isArchived || p.id === contract?.project?.id));
+  // Solo los proyectos que el cliente compró (Fase 32: un proyecto se vende a varios; el backend lo exige).
+  const projects = lookups.projects.filter((p) => (p.clientIds ?? []).includes(clientId) && (!p.isArchived || p.id === contract?.project?.id));
   const clientField = register('clientId', { required: 'Elige el cliente' });
   const onClientChange = (event) => {
     clientField.onChange(event);
     const project = lookups.projects.find((p) => p.id === getValues('projectId'));
-    if (project && project.clientId !== event.target.value) setValue('projectId', '', { shouldDirty: true });
+    if (project && !(project.clientIds ?? []).includes(event.target.value)) setValue('projectId', '', { shouldDirty: true });
   };
 
   const clientOptions = lookups.clients

@@ -18,6 +18,7 @@ import { UploadDocumentModal } from '../components/UploadDocumentModal';
 import { categoryLabel, categoryOptions, documentLinks, fileSize } from '../document-labels';
 import { FileIcon } from '../components/FileIcon';
 import { useDocumentLookups } from '../hooks/useDocumentLookups';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 20;
 /** Vínculos que llegan por la dirección desde una ficha (sin selector propio en la lista). */
@@ -174,7 +175,7 @@ export function DocumentsPage() {
       )}
 
       <Card flush>
-        <div className={`dcm-filters${clientOptions.length ? '' : ' dcm-filters--no-client'}`}>
+        <FilterBar className={`dcm-filters${clientOptions.length ? '' : ' dcm-filters--no-client'}`} activeCount={[filters.category, filters.clientId, filters.projectId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por título o nombre del archivo"
@@ -188,7 +189,7 @@ export function DocumentsPage() {
           <Select aria-label="Categoría" options={[{ value: '', label: 'Todas las categorías' }, ...categoryOptions]} value={filters.category} onChange={setFilter('category')} />
           {clientOptions.length > 0 && <Select aria-label="Cliente" options={[{ value: '', label: 'Todos los clientes' }, ...clientOptions]} value={filters.clientId} onChange={setFilter('clientId')} />}
           <Select aria-label="Proyecto" options={[{ value: '', label: 'Todos los proyectos' }, ...projectOptions]} value={filters.projectId} onChange={setFilter('projectId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Documentos"
           columns={columns}

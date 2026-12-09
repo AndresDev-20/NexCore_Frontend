@@ -18,6 +18,7 @@ import { formatDateOnly, formatMoney } from '../../../utils/format';
 import { PaymentFormModal } from '../components/PaymentFormModal';
 import { PAYMENT_DIRECTIONS, PAYMENT_STATUSES } from '../finance-documents';
 import { useFinanceLookups } from '../hooks/useFinanceLookups';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -162,7 +163,7 @@ export function PaymentsPage() {
       )}
 
       <Card flush>
-        <div className="finance-filters finance-filters--three">
+        <FilterBar className="finance-filters finance-filters--three" activeCount={[status !== 'confirmed', accountId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por código, referencia o notas"
@@ -177,7 +178,7 @@ export function PaymentsPage() {
             onChange={(e) => resetPage(setAccountId)(e.target.value)}
             options={[{ value: '', label: 'Toda cuenta' }, ...(lookups?.accounts ?? []).map((a) => ({ value: a.id, label: `${a.name} · ${a.currencyCode}` }))]}
           />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Pagos"
           columns={columns}

@@ -16,6 +16,7 @@ import { formatDateOnly, formatMoney } from '../../../utils/format';
 import { EmployeeFormModal } from '../components/EmployeeFormModal';
 import { EMPLOYMENT_TYPES, documentShortLabel, employmentLabel } from '../employee-labels';
 import '../Team.css';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -175,7 +176,7 @@ export function TeamPage() {
       </header>
 
       <Card flush className="team-page__card">
-        <div className="team-filters">
+        <FilterBar className="team-filters" activeCount={[employmentType, status !== 'active'].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por nombre, cargo, documento o correo"
@@ -202,7 +203,7 @@ export function TeamPage() {
               { value: '', label: 'Todos' },
             ]}
           />
-        </div>
+        </FilterBar>
 
         <DataTable
           caption="Colaboradores de Nexoon"

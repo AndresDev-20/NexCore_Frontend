@@ -86,6 +86,7 @@ export const ENTITY_TYPES = {
   license: { label: 'Licencias', icon: BadgeCheck },
   report: { label: 'Reportes', icon: FileText },
   monitored_site: { label: 'Sitios monitoreados', icon: Activity },
+  owner_withdrawal: { label: 'Gastos personales', icon: Wallet },
 };
 
 /** El registro afectado, con artículo, para las frases genéricas. */
@@ -112,6 +113,7 @@ const ENTITY_NOUNS = {
   license: 'una licencia',
   report: 'un reporte',
   monitored_site: 'un sitio monitoreado',
+  owner_withdrawal: 'un gasto personal',
   server_monitor: 'el agente de monitoreo de un servidor',
 };
 
@@ -203,7 +205,7 @@ export const AUDIT_MODULES = [
   { value: 'team', label: 'Equipo', types: ['employee'] },
   { value: 'crm', label: 'Clientes y CRM', types: ['client', 'client_contact', 'opportunity', 'client_activity'] },
   { value: 'projects', label: 'Proyectos', types: ['project', 'project_member', 'project_milestone', 'project_version'] },
-  { value: 'finance', label: 'Finanzas', types: ['vendor', 'financial_account', 'receivable', 'payable', 'payment', 'account_transfer'] },
+  { value: 'finance', label: 'Finanzas', types: ['vendor', 'financial_account', 'receivable', 'payable', 'payment', 'account_transfer', 'owner_withdrawal'] },
   { value: 'infrastructure', label: 'Infraestructura', types: ['server', 'domain', 'infrastructure_service', 'monitored_site'] },
   { value: 'contracts', label: 'Contratos', types: ['contract', 'recurring_service'] },
   { value: 'tasks', label: 'Tareas y horas', types: ['task', 'time_entry'] },

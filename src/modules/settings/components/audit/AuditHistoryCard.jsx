@@ -24,6 +24,7 @@ const HISTORY_READ_PERMISSIONS = {
   receivable: 'finance.read',
   payable: 'finance.read',
   payment: 'finance.read',
+  owner_withdrawal: 'finance.personal',
   contract: 'contracts.read',
   recurring_service: 'contracts.read',
   server: 'infrastructure.read',

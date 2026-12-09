@@ -65,6 +65,8 @@ export function moneyValidator(parse, { required = false, allowNegative = false,
 
 /** Tipos de movimiento del extracto de una cuenta. */
 export function movementLabel(movement) {
+  // Fase 31: gastos personales del dueño (no son gastos del negocio).
+  if (movement.source === 'withdrawal') return movement.kind === 'reversal' ? 'Anulación de retiro' : 'Retiro del dueño';
   if (movement.source === 'transfer') {
     if (movement.kind === 'reversal') return 'Anulación de traslado';
     return movement.direction === 'incoming' ? 'Traslado recibido' : 'Traslado enviado';
@@ -72,3 +74,9 @@ export function movementLabel(movement) {
   if (movement.kind === 'reversal') return 'Anulación de pago';
   return movement.direction === 'incoming' ? 'Recibo' : 'Egreso';
 }
+
+/** Estados de un gasto personal (retiro del dueño, Fase 31). */
+export const WITHDRAWAL_STATUSES = {
+  confirmed: { label: 'Registrado', tone: 'success' },
+  void: { label: 'Anulado', tone: 'danger' },
+};

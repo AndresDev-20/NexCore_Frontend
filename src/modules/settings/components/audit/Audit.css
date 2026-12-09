@@ -287,3 +287,10 @@
   color: var(--color-text-muted);
 }
 
+/* Fase 33: en teléfonos angostos los filtros de módulo y usuario van a lo ancho (no se cortan sus textos). */
+@media (max-width: 480px) {
+  .audit-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

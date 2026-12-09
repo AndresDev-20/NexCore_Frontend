@@ -20,6 +20,7 @@ import { InstallationFormModal } from '../components/InstallationFormModal';
 import { PublicKeyModal } from '../components/PublicKeyModal';
 import { useInstallationLookups } from '../hooks/useInstallationLookups';
 import { CONNECTION_STATES, INSTALLATION_ENVIRONMENTS, INSTALLATION_TENANCIES } from '../product-labels';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 const VIEWS = [
@@ -147,7 +148,7 @@ export function InstallationsPage() {
       </div>
 
       <Card flush>
-        <div className="prd-filters prd-filters--three">
+        <FilterBar className="prd-filters prd-filters--three" activeCount={[productId, environment].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por nombre"
@@ -176,7 +177,7 @@ export function InstallationsPage() {
               setEnvironment(event.target.value);
             }}
           />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Instalaciones"
           columns={columns}

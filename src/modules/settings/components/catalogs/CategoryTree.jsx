@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, ChevronRight, FolderTree, Pencil, Plus } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, ChevronRight, FolderTree, Pencil, Plus, Wallet } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { listCategories, updateCategory } from '../../../../api/catalogs.api';
 import { Badge } from '../../../../components/Badge/Badge';
@@ -13,7 +13,7 @@ import { errorMessage } from '../../../../utils/errors';
 import { CategoryFormModal } from './CategoryFormModal';
 import './Catalogs.css';
 
-const TYPE_LABEL = { income: 'ingreso', expense: 'gasto' };
+const TYPE_LABEL = { income: 'ingreso', expense: 'gasto del negocio', personal: 'gasto personal' };
 
 /**
  * Categorías de ingresos y gastos en árbol (categoría → subcategorías).
@@ -172,7 +172,8 @@ export function CategoryTree({ canManage }) {
           onChange={setType}
           options={[
             { value: 'income', label: 'Ingresos', icon: ArrowDownLeft, count: tree ? count('income') : undefined },
-            { value: 'expense', label: 'Gastos', icon: ArrowUpRight, count: tree ? count('expense') : undefined },
+            { value: 'expense', label: 'Gastos del negocio', icon: ArrowUpRight, count: tree ? count('expense') : undefined },
+            { value: 'personal', label: 'Gastos personales', icon: Wallet, count: tree ? count('personal') : undefined },
           ]}
         />
         <label className="category-tree__inactive-toggle">

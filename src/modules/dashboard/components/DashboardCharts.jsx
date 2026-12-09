@@ -138,7 +138,7 @@ export function ProfitCashChart({ months, currency }) {
   return (
     <ChartCard
       title="Evolución financiera"
-      description={`Utilidad (facturado − causado) y flujo neto (recibido − pagado) · ${currency}`}
+      description={`Utilidad (cobrado − pagado, sin IVA) y flujo neto (recibido − pagado − retiros) · ${currency}`}
       empty={allZero(months, ['profit', 'netCashFlow']) && 'Sin movimientos en el período.'}
     >
       <div className="dash-chart__canvas">

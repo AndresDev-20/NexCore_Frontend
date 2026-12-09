@@ -20,6 +20,7 @@ import { CancelAssetModal } from '../components/CancelAssetModal';
 import { ServiceFormModal } from '../components/ServiceFormModal';
 import { ASSET_STATUSES, SERVICE_TYPES, daysLeftText, daysLeftTone, priceText, serviceType } from '../infrastructure-labels';
 import { useInfrastructureLookups } from '../hooks/useInfrastructureLookups';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -235,7 +236,7 @@ export function ServicesPage() {
       </div>
 
       <Card flush>
-        <div className="infra-filters">
+        <FilterBar className="infra-filters" activeCount={[filters.type, filters.projectId, filters.serverId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por nombre o plan"
@@ -255,7 +256,7 @@ export function ServicesPage() {
           />
           <Select aria-label="Proyecto" placeholder="Cualquier proyecto" options={projectOptions} value={filters.projectId} onChange={setFilter('projectId')} />
           <Select aria-label="Servidor" placeholder="Cualquier servidor" options={serverOptions} value={filters.serverId} onChange={setFilter('serverId')} />
-        </div>
+        </FilterBar>
         <DataTable
           caption="Servicios de infraestructura"
           columns={columns}

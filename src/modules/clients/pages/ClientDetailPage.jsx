@@ -241,7 +241,7 @@ export function ClientDetailPage() {
           {can('documents.read') && <RelatedDocumentsCard link={{ field: 'clientId', id: client.id, label: client.name }} emptyText="Aún no hay documentos de este cliente." />}
           <AuditHistoryCard entityType="client" entityId={client.id} />
           {can('projects.read') && (
-            <ClientProjects client={client} canCreate={can('projects.create') && !archived} refreshKey={refreshKey} />
+            <ClientProjects client={client} refreshKey={refreshKey} />
           )}
         </div>
       </div>

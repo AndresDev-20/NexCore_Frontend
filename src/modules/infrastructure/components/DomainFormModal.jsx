@@ -78,19 +78,21 @@ function DomainForm({ domain, lookups, onCancel, onSaved }) {
     control,
     name: ['autoRenew', 'projectId', 'contractPrice', 'currencyCode', 'registeredOn'],
   });
-  // Si el proyecto tiene cliente, el dominio es de ese cliente (el backend lo exige).
-  const projectClientId = lookups.projects.find((p) => p.id === projectId)?.clientId ?? null;
+  // Fase 32: si el proyecto tiene un solo comprador, el dominio es de ese cliente; con varios, se elige entre ellos.
+  const buyerIds = lookups.projects.find((p) => p.id === projectId)?.clientIds ?? [];
+  const projectClientId = buyerIds.length === 1 ? buyerIds[0] : null;
 
   const projectField = register('projectId');
   const onProjectChange = (event) => {
     projectField.onChange(event);
-    const clientId = lookups.projects.find((p) => p.id === event.target.value)?.clientId;
-    if (clientId) setValue('clientId', clientId, { shouldDirty: true });
+    const buyers = lookups.projects.find((p) => p.id === event.target.value)?.clientIds ?? [];
+    if (buyers.length === 1) setValue('clientId', buyers[0], { shouldDirty: true });
   };
 
   const vendorOptions = pick(lookups.vendors, domain?.registrar?.id, (v) => v.isArchived, (v) => v.name);
   const projectOptions = pick(lookups.projects, domain?.project?.id, (p) => p.isArchived, (p) => `${p.code} · ${p.name}`);
-  const clientOptions = pick(lookups.clients, domain?.client?.id, (c) => c.isArchived, (c) => c.name);
+  const allClientOptions = pick(lookups.clients, domain?.client?.id, (c) => c.isArchived, (c) => c.name);
+  const clientOptions = buyerIds.length > 1 ? allClientOptions.filter((o) => buyerIds.includes(o.value)) : allClientOptions;
   const serverOptions = pick(lookups.servers, domain?.server?.id, (s) => s.status === 'cancelled', (s) => s.name);
 
   const onSubmit = async (values) => {
@@ -153,7 +155,7 @@ function DomainForm({ domain, lookups, onCancel, onSaved }) {
             placeholder={projectClientId ? undefined : 'Nexoon (sin cliente)'}
             options={clientOptions}
             disabled={Boolean(projectClientId)}
-            hint={projectClientId ? 'Es el cliente del proyecto.' : undefined}
+            hint={projectClientId ? 'Es el único cliente que compró el proyecto.' : buyerIds.length > 1 ? 'Elige uno de los clientes que compraron el proyecto.' : undefined}
             error={errors.clientId?.message}
             {...register('clientId')}
           />

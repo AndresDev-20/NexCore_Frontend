@@ -1,0 +1,123 @@
+/*
+ * Reglas globales responsivas (Fase 33, tarea 33.1).
+ * Cada componente trae lo suyo (tablas como tarjetas, selectores y pestañas
+ * con desplazamiento); aquí va lo transversal: márgenes seguros de la app
+ * instalada, títulos de página, barras de acciones e indicadores en el teléfono.
+ */
+
+/* ---------- Márgenes seguros (notch, barra de gestos) ----------
+   Con viewport-fit=cover la app instalada usa toda la pantalla. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+:root .app-header {
+  height: calc(var(--header-height) + var(--safe-top));
+  padding-top: var(--safe-top);
+  padding-left: max(var(--space-8), var(--safe-left));
+  padding-right: max(var(--space-8), var(--safe-right));
+}
+
+:root .app-shell__content {
+  padding-bottom: calc(var(--space-8) + var(--safe-bottom));
+}
+
+:root .sidebar {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+:root .toast-viewport {
+  bottom: calc(var(--space-6) + var(--safe-bottom));
+}
+
+/* El texto no se agranda solo al girar el teléfono. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 600px) {
+  :root .app-header {
+    padding-left: max(var(--space-4), var(--safe-left));
+    padding-right: max(var(--space-4), var(--safe-right));
+  }
+
+  :root .app-shell__content {
+    padding-left: max(var(--space-4), var(--safe-left));
+    padding-right: max(var(--space-4), var(--safe-right));
+    padding-bottom: calc(var(--space-6) + var(--safe-bottom));
+  }
+
+  /* Hoja inferior: el último botón no queda bajo la barra de gestos. */
+  :root .modal__panel {
+    padding-bottom: var(--safe-bottom);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Títulos de página más proporcionados al ancho del teléfono. */
+  :root [class*='page__title'] {
+    font-size: var(--text-xl);
+  }
+
+  :root [class*='page__subtitle'] {
+    font-size: var(--text-sm);
+  }
+
+  /* Barras de acciones: los botones ocupan el ancho y bajan de línea si no caben. */
+  :root [class*='toolbar__actions'] {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  :root [class*='toolbar__actions'] > .button,
+  :root [class*='toolbar__actions'] > a.button {
+    flex: 1 1 auto;
+  }
+
+  /* Indicadores: tarjetas más compactas (menos desplazamiento vertical). */
+  :root .kpi-card {
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  :root .kpi-card__value {
+    font-size: var(--text-lg);
+  }
+
+  :root .kpi-card__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  :root .kpi-card__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ---------- Tablet (641–1000 px, 33.3) ----------
+   Los indicadores no caen a una sola columna: van de a dos y, si queda uno
+   suelto, ocupa toda la fila. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  :root .dash-kpis,
+  :root .dash-kpis[data-count='4'],
+  :root .dash-kpis--money,
+  :root .dash-kpis--money[data-count='3'],
+  :root .finance-kpis__grid,
+  :root .finance-kpis__grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root .dash-kpis > :last-child:nth-child(odd),
+  :root .finance-kpis__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+

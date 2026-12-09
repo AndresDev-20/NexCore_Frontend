@@ -230,7 +230,9 @@
 
 .rpt-filters__presets > .segmented,
 .rpt-filters__group > .segmented {
-  min-width: max-content;
+  /* Fase 33: el selector se desplaza por sí mismo, con desvanecido en el borde. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rpt-filters__dates {
@@ -275,6 +277,7 @@
 
 /* Bloque: rpt-table (tabla de un reporte) */
 .rpt-table {
+  container: rpt-table / inline-size;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -518,3 +521,88 @@
     max-width: none;
   }
 }
+
+/*
+ * Fase 33: si la tabla es angosta (teléfono, tablet) cada fila del reporte es una tarjeta (primera
+ * columna como título, el resto «ETIQUETA … valor») y los totales, otra
+ * tarjeta resaltada al final. Sin desplazamiento horizontal.
+ */
+@container rpt-table (max-width: 719px) {
+  .rpt-table__scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .rpt-table__table,
+  .rpt-table__table tbody,
+  .rpt-table__table tfoot,
+  .rpt-table__table tr,
+  .rpt-table__table td {
+    display: block;
+    width: 100%;
+  }
+
+  .rpt-table__table thead {
+    display: none;
+  }
+
+  .rpt-table__table tbody,
+  .rpt-table__table tfoot {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .rpt-table__table tr {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+  }
+
+  .rpt-table__table tfoot tr {
+    border-color: var(--color-primary);
+  }
+
+  .rpt-table__table th,
+  .rpt-table__table td,
+  .rpt-table__table tfoot td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-1) 0;
+    border: none;
+    background: none;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .rpt-table__table td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    max-width: 50%;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-text-subtle);
+  }
+
+  .rpt-table__table td:empty {
+    display: none;
+  }
+
+  .rpt-table__table .rpt-table__first {
+    position: static;
+    justify-content: flex-start;
+    margin-bottom: var(--space-1);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: var(--weight-semibold);
+    text-align: left;
+  }
+}
+

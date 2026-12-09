@@ -1,5 +1,5 @@
 import { ArrowRightLeft, CalendarDays, FolderPlus, GripVertical, PartyPopper, Plus, RotateCcw, ThumbsDown, TrendingUp } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { changeOpportunityStage, getPipeline, listOpportunities } from '../../../api/opportunities.api';
 import { Avatar } from '../../../components/Avatar/Avatar';
@@ -8,6 +8,7 @@ import { Card } from '../../../components/Card/Card';
 import { Select } from '../../../components/Form/Select';
 import { Segmented } from '../../../components/Segmented/Segmented';
 import { Skeleton } from '../../../components/Skeleton/Skeleton';
+import { useScrollFade } from '../../../hooks/useScrollFade';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { addDays, todayIn } from '../../../utils/dates';
@@ -53,6 +54,9 @@ function TotalsLine({ totals, weighted = true }) {
 
 /** Pestaña Embudo: oportunidades abiertas por etapa (Kanban) y cerradas del período. */
 export function PipelinePage() {
+  // Fase 33: en el teléfono el tablero se desliza; el borde avisa que hay más columnas.
+  const boardRef = useRef(null);
+  useScrollFade(boardRef);
   const { user: me, can } = useAuth();
   const toast = useToast();
   const { users } = useCrmOptions();
@@ -269,7 +273,7 @@ export function PipelinePage() {
         <p className="pipeline-note">Se muestran {OPEN_LIMIT} de {open.total} oportunidades abiertas: filtra por responsable para ver el resto.</p>
       )}
 
-      <div className={`pipeline-board${dragging ? ' pipeline-board--dragging' : ''}`}>
+      <div ref={boardRef} className={`pipeline-board${dragging ? ' pipeline-board--dragging' : ''}`}>
         {OPEN_STAGES.map((stage) => {
           const cards = open.rows.filter((o) => o.stage === stage);
           const summary = stageSummary(stage);

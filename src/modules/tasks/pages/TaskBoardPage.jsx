@@ -15,6 +15,7 @@ import { TaskCard } from '../components/TaskCard';
 import { TaskFormModal } from '../components/TaskFormModal';
 import { useTaskLookups } from '../hooks/useTaskLookups';
 import { TASK_STATUSES } from '../task-labels';
+import { useScrollFade } from '../../../hooks/useScrollFade';
 
 const ALL_STATUSES = Object.keys(TASK_STATUSES);
 const STORAGE_KEY = 'nexcore.tasks.board-project';
@@ -61,6 +62,8 @@ function moveLocal(columns, task, status, index) {
  * se ve al instante y, si el servidor lo rechaza, el tablero se recarga.
  */
 export function TaskBoardPage() {
+  // Fase 33: en el teléfono el tablero se desliza; el borde avisa que hay más columnas.
+  const boardRef = useRef(null);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { can } = useAuth();
@@ -103,6 +106,7 @@ export function TaskBoardPage() {
   const loading = Boolean(projectId) && state.key !== loadKey;
   const columns = state.columns;
   const statuses = showCancelled ? ALL_STATUSES : ALL_STATUSES.filter((s) => s !== 'cancelled');
+  useScrollFade(boardRef, [statuses.length]);
 
   const selectProject = (id) => {
     store(id);
@@ -203,7 +207,7 @@ export function TaskBoardPage() {
         </p>
       )}
 
-      <div className="tsk-board" style={{ '--tsk-columns': statuses.length }} role="list" aria-label="Columnas del tablero">
+      <div ref={boardRef} className="tsk-board" style={{ '--tsk-columns': statuses.length }} role="list" aria-label="Columnas del tablero">
         {statuses.map((status) => {
           const list = columns?.[status] ?? [];
           const isTarget = drag && drag.status === status && drag.index !== null;

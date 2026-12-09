@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { scrollChildIntoView, useScrollFade } from '../../hooks/useScrollFade';
 import './Tabs.css';
 
 /**
@@ -13,6 +14,7 @@ export function Tabs({ items, label = 'Secciones' }) {
   const listRef = useRef(null);
   const { pathname } = useLocation();
   const [indicator, setIndicator] = useState(null);
+  useScrollFade(listRef, [items.length]);
 
   // Medir la pestaña activa para posicionar el indicador.
   useLayoutEffect(() => {
@@ -22,7 +24,8 @@ export function Tabs({ items, label = 'Secciones' }) {
     const measure = () =>
       setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
     measure();
-    active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // Sin mover la página (scrollIntoView también desplazaba verticalmente).
+    scrollChildIntoView(list, active);
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [pathname, items.length]);

@@ -3,6 +3,7 @@ import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
 import './MainLayout.css';
+import { ActivityBar } from './ActivityBar';
 
 const COLLAPSED_KEY = 'nexcore-sidebar-collapsed';
 
@@ -90,6 +91,7 @@ export function MainLayout() {
           mobileOpen={mobileOpen}
           onOpenMenu={() => setMobileOpen(true)}
         />
+        <ActivityBar />
 
         <main id="main-content" className="app-shell__content" tabIndex={-1}>
           {/* La clave fuerza la animación de entrada en cada cambio de página. */}

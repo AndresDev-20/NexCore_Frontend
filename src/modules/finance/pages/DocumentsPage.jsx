@@ -17,6 +17,7 @@ import { formatDateOnly, formatMoney } from '../../../utils/format';
 import { DocumentFormModal } from '../components/DocumentFormModal';
 import { DOCUMENT_KINDS, DOCUMENT_STATUSES, DOCUMENT_VIEWS } from '../finance-documents';
 import { useFinanceLookups } from '../hooks/useFinanceLookups';
+import { FilterBar } from '../../../components/FilterPanel/FilterPanel';
 
 const PAGE_SIZE = 15;
 
@@ -192,7 +193,7 @@ export function DocumentsPage({ kind }) {
       </div>
 
       <Card flush>
-        <div className="finance-filters finance-filters--three">
+        <FilterBar className="finance-filters finance-filters--three" activeCount={[partyId, projectId, serverId].filter(Boolean).length}>
           <Input
             icon={Search}
             placeholder="Buscar por código, concepto o n.º de factura"
@@ -220,7 +221,7 @@ export function DocumentsPage({ kind }) {
               options={[{ value: '', label: 'Todo servidor' }, ...servers.map((s) => ({ value: s.id, label: s.status === 'cancelled' ? `${s.name} (cancelado)` : s.name }))]}
             />
           )}
-        </div>
+        </FilterBar>
         <DataTable
           caption={config.plural}
           columns={columns}
