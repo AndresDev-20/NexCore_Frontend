@@ -143,7 +143,8 @@ export function FinanceSummaryPage() {
                 <KpiCard label="Pagado" icon={ArrowUpRight} tone="warning" loading={loading} value={summary && money(summary.paid)} hint="Salió a proveedores" />
                 <KpiCard label="Retiros personales" icon={User} tone="primary" loading={loading} value={summary && money(summary.withdrawals)} hint="Gastos personales del dueño. No bajan la utilidad" />
                 <KpiCard label="Flujo de caja" icon={Activity} tone={summary && isNegative(summary.netCashFlow) ? 'danger' : 'primary'} loading={loading}
-                  value={summary && money(summary.netCashFlow)} hint="Recibido − pagado − retiros" />
+                  value={summary && money(summary.netCashFlow)}
+                  hint={summary && summary.coffeeInvestments && summary.coffeeInvestments !== '0.00' ? `Recibido − pagado − retiros − ${money(summary.coffeeInvestments)} invertidos en NexCoffe` : 'Recibido − pagado − retiros'} />
               </div>
             </div>
           </section>

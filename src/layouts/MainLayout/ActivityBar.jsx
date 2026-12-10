@@ -21,6 +21,7 @@ const SECTIONS = {
   team: 'el equipo',
   settings: 'la configuración',
   notifications: 'los avisos',
+  coffee: 'el café',
 };
 
 /**

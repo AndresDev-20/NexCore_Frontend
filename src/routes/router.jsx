@@ -44,6 +44,12 @@ import { LicensesPage } from '../modules/products/pages/LicensesPage';
 import { LicenseDetailPage } from '../modules/products/pages/LicenseDetailPage';
 import { TasksLayout } from '../modules/tasks/pages/TasksLayout';
 import { DashboardPage } from '../modules/dashboard/pages/DashboardPage';
+import { CoffeeLayout } from '../modules/coffee/pages/CoffeeLayout';
+import { CoffeePanelPage } from '../modules/coffee/pages/CoffeePanelPage';
+import { LotsPage } from '../modules/coffee/pages/LotsPage';
+import { LotDetailPage } from '../modules/coffee/pages/LotDetailPage';
+import { InvestmentsPage } from '../modules/coffee/pages/InvestmentsPage';
+import { CarePlanPage } from '../modules/coffee/pages/CarePlanPage';
 import { ReportsLayout } from '../modules/reports/pages/ReportsLayout';
 import { ReportsCatalogPage } from '../modules/reports/pages/ReportsCatalogPage';
 import { ReportViewerPage } from '../modules/reports/pages/ReportViewerPage';
@@ -327,6 +333,24 @@ const dashboardRoute = (item) => ({
   handle: { title: item.label, section: item.section },
 });
 
+/** NexCoffe (Fase 34): el cultivo de café del dueño, con sus pestañas. */
+const coffeeRoute = (item) => ({
+  path: 'coffee',
+  element: (
+    <RequirePermission permission={item.permission}>
+      <CoffeeLayout />
+    </RequirePermission>
+  ),
+  handle: { title: 'NexCoffe', section: item.section },
+  children: [
+    { index: true, element: <CoffeePanelPage />, handle: { title: 'Panel del café', section: item.section } },
+    { path: 'lots', element: <LotsPage />, handle: { title: 'Lotes', section: item.section } },
+    { path: 'lots/:id', element: <LotDetailPage />, handle: { title: 'Ficha del lote', section: item.section } },
+    { path: 'investments', element: <InvestmentsPage />, handle: { title: 'Inversiones', section: item.section } },
+    { path: 'care', element: <CarePlanPage />, handle: { title: 'Plan de labores', section: item.section } },
+  ],
+});
+
 /** Módulos ya construidos; el resto muestra ModulePlaceholderPage. */
 const BUILT_MODULES = {
   '/': dashboardRoute,
@@ -342,9 +366,11 @@ const BUILT_MODULES = {
   '/products': productsRoute,
   '/tasks': tasksRoute,
   '/reports': reportsRoute,
+  '/coffee': coffeeRoute,
 };
 
-const moduleRoutes = NAV_ITEMS.map((item) => BUILT_MODULES[item.path]?.(item) ?? ({
+// Los enlaces con `parent` (p. ej. las pestañas de NexCoffe) viven dentro de la ruta de su módulo.
+const moduleRoutes = NAV_ITEMS.filter((item) => !item.parent).map((item) => BUILT_MODULES[item.path]?.(item) ?? ({
   ...(item.path === '/' ? { index: true } : { path: item.path.slice(1) }),
   element: (
     <RequirePermission permission={item.permission}>

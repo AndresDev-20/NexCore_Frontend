@@ -89,7 +89,7 @@ export function MonthFinanceKpis({ finance }) {
             )}
             <LinkedKpi to="/finance" title="Ver resumen financiero" label="Flujo neto" icon={Wallet}
               tone={isBelowZero(netCashFlow.current) ? 'danger' : 'primary'}
-              value={money(netCashFlow.current)} trend={moneyTrend(netCashFlow.current, netCashFlow.previous, currency)} hint={withdrawals ? 'Recibido − pagado − retiros' : 'Recibido − pagado'} />
+              value={money(netCashFlow.current)} trend={moneyTrend(netCashFlow.current, netCashFlow.previous, currency)} hint={`${withdrawals ? 'Recibido − pagado − retiros' : 'Recibido − pagado'}${finance.coffeeInvestments && finance.coffeeInvestments.current !== '0.00' ? ` − ${formatMoney(finance.coffeeInvestments.current, currency, { compact: true })} a NexCoffe` : ''}`} />
           </KpiGrid>
         </div>
       </div>

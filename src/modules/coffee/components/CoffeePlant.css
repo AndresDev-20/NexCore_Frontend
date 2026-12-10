@@ -1,0 +1,122 @@
+/* Bloque: coffee-plant (la mata que crece con el lote, Fase 34) */
+.coffee-plant {
+  display: block;
+  overflow: visible;
+}
+
+.coffee-plant__soil {
+  fill: var(--coffee-soil);
+  opacity: 0.55;
+}
+
+.coffee-plant__body {
+  transform-origin: 60px 128px;
+  animation: coffee-sway 6s var(--ease-in-out) infinite alternate;
+}
+
+.coffee-plant__stem {
+  fill: none;
+  stroke: var(--coffee-stem);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: coffee-draw 900ms var(--ease-out) forwards;
+}
+
+.coffee-plant__pair {
+  transform-box: fill-box;
+}
+
+.coffee-plant__leaf,
+.coffee-plant__bud {
+  fill: var(--coffee-leaf);
+  transform-box: fill-box;
+  transform-origin: left center;
+  opacity: 0;
+  animation: coffee-leaf-in 520ms var(--ease-spring) forwards;
+  animation-delay: calc(300ms + var(--d, 0) * 110ms);
+}
+
+.coffee-plant__leaf--left {
+  fill: var(--coffee-leaf-dark);
+}
+
+.coffee-plant__bud {
+  fill: var(--coffee-sprout);
+  animation-delay: 1100ms;
+}
+
+.coffee-plant__flowers circle {
+  fill: #fffaf0;
+  opacity: 0;
+  animation: coffee-pop 420ms var(--ease-spring) forwards;
+  animation-delay: calc(1100ms + var(--d, 0) * 90ms);
+}
+
+.coffee-plant__cherries circle {
+  fill: var(--coffee-cherry);
+  opacity: 0;
+  animation: coffee-pop 420ms var(--ease-spring) forwards;
+  animation-delay: calc(1150ms + var(--d, 0) * 90ms);
+}
+
+.coffee-plant__cherries .coffee-plant__cherry--green {
+  fill: var(--coffee-lime);
+}
+
+@keyframes coffee-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes coffee-leaf-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes coffee-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes coffee-sway {
+  from {
+    rotate: -1.6deg;
+  }
+  to {
+    rotate: 1.6deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-plant__body {
+    animation: none;
+  }
+
+  .coffee-plant__stem {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .coffee-plant__leaf,
+  .coffee-plant__bud,
+  .coffee-plant__flowers circle,
+  .coffee-plant__cherries circle {
+    animation: none;
+    opacity: 1;
+  }
+}

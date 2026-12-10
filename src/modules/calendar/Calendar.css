@@ -9,6 +9,7 @@
   --cal-contracts: #f472b6;
   --cal-renewals: var(--nx-steel-400, #659ecc);
   --cal-activities: #fb923c;
+  --cal-coffee: #3fae5f;
 
   display: flex;
   flex-direction: column;
@@ -122,6 +123,8 @@
 .cal-item--renewals { --tone: var(--cal-renewals); }
 .cal-source--activities,
 .cal-item--activities { --tone: var(--cal-activities); }
+.cal-source--coffee,
+.cal-item--coffee { --tone: var(--cal-coffee); }
 
 /* Bloque: cal-grid (mes) */
 .cal-grid {

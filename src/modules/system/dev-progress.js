@@ -214,6 +214,19 @@ export const DEV_PROGRESS = {
         { id: '33.3', title: 'Tablet, escritorio y verificación', status: 'approved' },
       ],
     },
+    {
+      number: 34,
+      layer: 'Ambos',
+      title: 'NexCoffe: el cultivo de café',
+      status: 'current',
+      tasks: [
+        { id: '34.1', title: 'Lotes, inversiones y plan (backend)', status: 'approved' },
+        { id: '34.2', title: 'Pantallas de NexCoffe', status: 'approved' },
+        { id: '34.3', title: 'Calendario, finanzas y auditoría', status: 'approved' },
+        { id: '34.4', title: 'Pruebas y verificación', status: 'approved' },
+        { id: '34.5', title: 'Despliegue', status: 'review' },
+      ],
+    },
   ],
 };
 

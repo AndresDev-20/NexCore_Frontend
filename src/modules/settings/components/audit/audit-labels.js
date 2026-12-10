@@ -37,6 +37,8 @@ import {
   TrendingUp,
   UserRound,
   Users,
+  Coffee,
+  Sprout,
 } from 'lucide-react';
 import { formatDateOnly, formatDateTime, formatRate } from '../../../../utils/format';
 
@@ -87,6 +89,9 @@ export const ENTITY_TYPES = {
   report: { label: 'Reportes', icon: FileText },
   monitored_site: { label: 'Sitios monitoreados', icon: Activity },
   owner_withdrawal: { label: 'Gastos personales', icon: Wallet },
+  coffee_lot: { label: 'NexCoffe: lotes', icon: Sprout },
+  coffee_investment: { label: 'NexCoffe: inversiones', icon: Coffee },
+  coffee_care_plan: { label: 'NexCoffe: plan de labores', icon: CalendarClock },
 };
 
 /** El registro afectado, con artículo, para las frases genéricas. */
@@ -114,6 +119,9 @@ const ENTITY_NOUNS = {
   report: 'un reporte',
   monitored_site: 'un sitio monitoreado',
   owner_withdrawal: 'un gasto personal',
+  coffee_lot: 'un lote de café',
+  coffee_investment: 'una inversión en el café',
+  coffee_care_plan: 'una labor del plan',
   server_monitor: 'el agente de monitoreo de un servidor',
 };
 
@@ -212,6 +220,7 @@ export const AUDIT_MODULES = [
   { value: 'documents', label: 'Documentos y calendario', types: ['document', 'calendar_event'] },
   { value: 'products', label: 'Productos y licencias', types: ['product', 'product_plan', 'product_manifest', 'product_installation', 'license'] },
   { value: 'reports', label: 'Reportes', types: ['report'] },
+  { value: 'coffee', label: 'NexCoffe', types: ['coffee_lot', 'coffee_investment', 'coffee_care_plan'] },
 ];
 
 export function entityInfo(entityType) {

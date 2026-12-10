@@ -67,6 +67,8 @@ export function moneyValidator(parse, { required = false, allowNegative = false,
 export function movementLabel(movement) {
   // Fase 31: gastos personales del dueño (no son gastos del negocio).
   if (movement.source === 'withdrawal') return movement.kind === 'reversal' ? 'Anulación de retiro' : 'Retiro del dueño';
+  // Fase 34: lo que se le invierte al café desde una cuenta de NexCore.
+  if (movement.source === 'coffee') return movement.kind === 'reversal' ? 'Anulación de inversión NexCoffe' : 'Inversión NexCoffe';
   if (movement.source === 'transfer') {
     if (movement.kind === 'reversal') return 'Anulación de traslado';
     return movement.direction === 'incoming' ? 'Traslado recibido' : 'Traslado enviado';

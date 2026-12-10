@@ -1,4 +1,4 @@
-import { CalendarDays, CircleDollarSign, FileSignature, Flag, ListChecks, PhoneCall, Server } from 'lucide-react';
+import { CalendarDays, CircleDollarSign, Coffee, FileSignature, Flag, ListChecks, PhoneCall, Server } from 'lucide-react';
 
 /** Fuentes del calendario (mismas claves que el backend), con su color e ícono. */
 export const SOURCES = {
@@ -10,6 +10,8 @@ export const SOURCES = {
   contracts: { label: 'Contratos', icon: FileSignature, tone: 'contracts' },
   renewals: { label: 'Renovaciones', icon: Server, tone: 'renewals' },
   activities: { label: 'Seguimientos', icon: PhoneCall, tone: 'activities' },
+  // Fase 34: próximas labores del plan de NexCoffe (coffee.read).
+  coffee: { label: 'Labores del café', icon: Coffee, tone: 'coffee' },
 };
 
 export const SOURCE_ORDER = Object.keys(SOURCES);
@@ -44,6 +46,8 @@ export function itemPath(item) {
       return item.meta?.kind === 'server' ? `/infrastructure/servers/${item.id}` : item.meta?.kind === 'domain' ? '/infrastructure/domains' : '/infrastructure/services';
     case 'activities':
       return item.meta?.clientId ? `/clients/${item.meta.clientId}` : null;
+    case 'coffee':
+      return '/coffee/care';
     default:
       return null;
   }

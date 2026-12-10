@@ -1,0 +1,63 @@
+/* Bloque: bean-rain (granos que caen al registrar, Fase 34) */
+.bean-rain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bean-rain__bean {
+  position: absolute;
+  top: -24px;
+  width: var(--size);
+  height: calc(var(--size) * 1.3);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 30%, #a0673a, var(--coffee-bean) 70%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  animation: bean-fall 1500ms cubic-bezier(0.45, 0, 0.75, 1) forwards;
+}
+
+/* La raya del grano */
+.bean-rain__bean::after {
+  content: '';
+  position: absolute;
+  inset: 15% 46%;
+  border-radius: 40%;
+  background: rgb(30 14 4 / 0.55);
+  transform: rotate(8deg);
+}
+
+.bean-rain__bean--cherry {
+  border-radius: 50%;
+  height: var(--size);
+  background: radial-gradient(circle at 35% 30%, #ff8b78, var(--coffee-cherry) 65%);
+}
+
+.bean-rain__bean--cherry::after {
+  display: none;
+}
+
+@keyframes bean-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bean-rain {
+    display: none;
+  }
+}

@@ -1,5 +1,9 @@
 import {
   BarChart3,
+  CalendarClock,
+  Coffee,
+  Sprout,
+  Coins,
   CalendarDays,
   FileSignature,
   FolderKanban,
@@ -23,6 +27,11 @@ import {
  * usuario tiene ese permiso (el backend valida igualmente cada endpoint).
  * `null` = visible para cualquier usuario autenticado.
  * `features` describe el módulo mientras aún no está construido.
+ *
+ * `company` (Fase 34): bloque del menú. Nexoon es todo lo del software;
+ * NexCoffe es el cultivo de café del dueño, con su propio tono. `parent`: el
+ * enlace vive dentro de la ruta de otro (sus pestañas); `end`: activo solo con
+ * la ruta exacta.
  */
 export const NAVIGATION = [
   {
@@ -156,10 +165,26 @@ export const NAVIGATION = [
       },
     ],
   },
+  {
+    section: 'NexCoffe',
+    company: 'nexcoffe',
+    items: [
+      { path: '/coffee', label: 'Panel del café', icon: Coffee, permission: 'coffee.read', end: true, description: 'Lo invertido en el cultivo y cómo van los lotes.' },
+      { path: '/coffee/lots', label: 'Lotes', icon: Sprout, permission: 'coffee.read', parent: '/coffee', description: 'Árboles, semilla y edad de cada lote.' },
+      { path: '/coffee/investments', label: 'Inversiones', icon: Coins, permission: 'coffee.read', parent: '/coffee', description: 'Abonos, limpias, fumigación y de dónde salió la plata.' },
+      { path: '/coffee/care', label: 'Plan de labores', icon: CalendarClock, permission: 'coffee.read', parent: '/coffee', description: 'Cada cuánto toca cada labor.' },
+    ],
+  },
 ];
 
+/** Empresas del menú (Fase 34): el encabezado de cada bloque. */
+export const COMPANIES = {
+  nexoon: { label: 'Nexoon', tagline: 'Software' },
+  nexcoffe: { label: 'NexCoffe', tagline: 'Café' },
+};
+
 export const NAV_ITEMS = NAVIGATION.flatMap((group) =>
-  group.items.map((item) => ({ ...item, section: group.section }))
+  group.items.map((item) => ({ ...item, section: group.section, company: group.company ?? 'nexoon' }))
 );
 
 /** Herramientas internas visibles solo en desarrollo (npm run dev). */

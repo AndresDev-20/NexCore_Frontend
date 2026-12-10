@@ -167,6 +167,94 @@
   transform: translateY(-50%) scaleY(1);
 }
 
+/* ---------- Bloques por empresa (Fase 34): Nexoon y NexCoffe ---------- */
+.sidebar__company {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 24px;
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar__company-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.sidebar__company-name {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.sidebar__company-tag {
+  margin-left: auto;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: 0.625rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  border: 1px solid var(--color-border);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.sidebar__section--nexcoffe {
+  position: relative;
+  padding-top: var(--space-4);
+  border-top: 1px dashed rgb(63 174 95 / 0.35);
+}
+
+.sidebar__company--nexcoffe .sidebar__company-dot {
+  background: #3fae5f;
+  box-shadow: 0 0 10px #3fae5f;
+  animation: sidebar-coffee-pulse 2.8s var(--ease-in-out) infinite;
+}
+
+.sidebar__company--nexcoffe .sidebar__company-name {
+  color: #5cc47b;
+}
+
+.sidebar__link--coffee .sidebar__indicator {
+  background: #e0483d;
+  box-shadow: 0 0 12px #e0483d;
+}
+
+.sidebar__link--coffee.sidebar__link--active {
+  background: rgb(63 174 95 / 0.16);
+}
+
+.sidebar__link--coffee.sidebar__link--active .sidebar__icon,
+.sidebar__link--coffee:hover .sidebar__icon {
+  color: #3fae5f;
+}
+
+@keyframes sidebar-coffee-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__company--nexcoffe .sidebar__company-dot {
+    animation: none;
+  }
+}
+
 /* ---------- Pie ---------- */
 .sidebar__footer {
   flex-shrink: 0;
@@ -194,6 +282,16 @@
   .sidebar--collapsed .sidebar__header {
     justify-content: center;
     padding: 0;
+  }
+
+  .sidebar--collapsed .sidebar__company {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar--collapsed .sidebar__company-name,
+  .sidebar--collapsed .sidebar__company-tag {
+    display: none;
   }
 
   .sidebar--collapsed .sidebar__label,

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Brand } from '../../components/Brand/Brand';
 import { useAuth } from '../../hooks/useAuth';
-import { DEV_NAVIGATION, NAVIGATION } from '../../routes/navigation';
+import { COMPANIES, DEV_NAVIGATION, NAVIGATION } from '../../routes/navigation';
 import './Sidebar.css';
 
 /**
@@ -13,9 +13,12 @@ import './Sidebar.css';
  */
 function visibleGroups(can) {
   let order = 0;
-  return [...NAVIGATION, ...DEV_NAVIGATION]
+  // Los bloques de cada empresa van juntos: Nexoon (con el panel de desarrollo) y al final NexCoffe.
+  const all = [...NAVIGATION, ...DEV_NAVIGATION];
+  return [...all.filter((g) => (g.company ?? 'nexoon') === 'nexoon'), ...all.filter((g) => (g.company ?? 'nexoon') !== 'nexoon')]
     .map((group) => ({
       ...group,
+      company: group.company ?? 'nexoon',
       items: group.items
         .filter((item) => can(item.permission))
         .map((item) => ({ ...item, order: (order += 1) })),
@@ -27,6 +30,8 @@ function visibleGroups(can) {
 export function Sidebar({ collapsed, mobileOpen, onToggleCollapsed, onNavigate }) {
   const { can } = useAuth();
   const groups = useMemo(() => visibleGroups(can), [can]);
+  // Fase 34: con NexCoffe visible, el menú se parte en dos bloques (Nexoon y NexCoffe).
+  const split = new Set(groups.map((g) => g.company)).size > 1;
 
   const classes = ['sidebar', collapsed && 'sidebar--collapsed', mobileOpen && 'sidebar--open']
     .filter(Boolean)
@@ -64,9 +69,16 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapsed, onNavigate }
       </div>
 
       <nav className="sidebar__nav">
-        {groups.map((group) => (
-          <div key={group.section} className="sidebar__section">
-            <p className="sidebar__section-title">{group.section}</p>
+        {groups.map((group, index) => (
+          <div key={group.section} className={`sidebar__section sidebar__section--${group.company}`}>
+            {split && group.company !== groups[index - 1]?.company && (
+              <p className={`sidebar__company sidebar__company--${group.company}`}>
+                <span className="sidebar__company-dot" aria-hidden="true" />
+                <span className="sidebar__company-name">{COMPANIES[group.company]?.label ?? group.company}</span>
+                <span className="sidebar__company-tag">{COMPANIES[group.company]?.tagline}</span>
+              </p>
+            )}
+            {!(split && group.company === 'nexcoffe') && <p className="sidebar__section-title">{group.section}</p>}
             <ul className="sidebar__list">
               {group.items.map((item) => {
                 const Icon = item.icon;
@@ -74,9 +86,9 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapsed, onNavigate }
                   <li key={item.path} className="sidebar__item" style={{ '--i': item.order }}>
                     <NavLink
                       to={item.path}
-                      end={item.path === '/'}
+                      end={item.end || item.path === '/'}
                       className={({ isActive }) =>
-                        `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+                        `sidebar__link${isActive ? ' sidebar__link--active' : ''}${group.company === 'nexcoffe' ? ' sidebar__link--coffee' : ''}`
                       }
                       onClick={onNavigate}
                       aria-label={collapsed ? item.label : undefined}
