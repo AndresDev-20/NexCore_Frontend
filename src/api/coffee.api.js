@@ -93,3 +93,125 @@ export async function deleteCarePlan(id) {
   const response = await http.delete(`/coffee/care-plans/${id}`);
   return response.data.data;
 }
+
+/* Fase 35: recolectores, precio del kilo y pesajes */
+
+/** params: { includeInactive, search } → recolectores con { stats: { kilos, amount, unpaidKilos, unpaidAmount, lastWeighDate } } */
+export async function listPickers(params) {
+  const response = await http.get('/coffee/pickers', { params });
+  return response.data.data;
+}
+
+export async function createPicker(data) {
+  const response = await http.post('/coffee/pickers', data);
+  return response.data.data;
+}
+
+export async function updatePicker(id, data) {
+  const response = await http.patch(`/coffee/pickers/${id}`, data);
+  return response.data.data;
+}
+
+export async function deletePicker(id) {
+  const response = await http.delete(`/coffee/pickers/${id}`);
+  return response.data.data;
+}
+
+/** → { rows, current, date } */
+export async function listPickingPrices() {
+  const response = await http.get('/coffee/picking-prices');
+  return response.data.data;
+}
+
+export async function createPickingPrice(data) {
+  const response = await http.post('/coffee/picking-prices', data);
+  return response.data.data;
+}
+
+export async function deletePickingPrice(id) {
+  const response = await http.delete(`/coffee/picking-prices/${id}`);
+  return response.data.data;
+}
+
+/** params: { date, dateFrom, dateTo, pickerId, lotId, paid } → { rows, totals, truncated } */
+export async function listWeighings(params) {
+  const response = await http.get('/coffee/weighings', { params });
+  return response.data.data;
+}
+
+export async function createWeighing(data) {
+  const response = await http.post('/coffee/weighings', data);
+  return response.data.data;
+}
+
+export async function updateWeighing(id, data) {
+  const response = await http.patch(`/coffee/weighings/${id}`, data);
+  return response.data.data;
+}
+
+export async function deleteWeighing(id) {
+  const response = await http.delete(`/coffee/weighings/${id}`);
+  return response.data.data;
+}
+
+/** La semana (lunes a domingo) que contiene `weekStart`. */
+export async function getHarvestWeek(weekStart) {
+  const response = await http.get('/coffee/harvest/week', { params: weekStart ? { weekStart } : {} });
+  return response.data.data;
+}
+
+/* Fase 35: pago semanal a los recolectores */
+
+export async function listPayrolls(params) {
+  const response = await http.get('/coffee/payrolls', { params });
+  return { rows: response.data.data, meta: response.data.meta };
+}
+
+/** data: { weekStart, pickerIds?, payDate?, fundingSource, financialAccountId?, fundingNote?, notes? } → con `warnings` */
+export async function createPayroll(data) {
+  const response = await http.post('/coffee/payrolls', data);
+  return response.data.data;
+}
+
+export async function voidPayroll(id, reason) {
+  const response = await http.post(`/coffee/payrolls/${id}/void`, { reason });
+  return response.data.data;
+}
+
+/* Fase 35: bodega de café seco y ventas */
+
+/** → { producedKilos, soldKilos, kilos, arrobas, cargas, cherryPerDryKilo } */
+export async function getCoffeeStock() {
+  const response = await http.get('/coffee/stock');
+  return response.data.data;
+}
+
+export async function listDryBatches(params) {
+  const response = await http.get('/coffee/dry-batches', { params });
+  return response.data.data;
+}
+
+export async function createDryBatch(data) {
+  const response = await http.post('/coffee/dry-batches', data);
+  return response.data.data;
+}
+
+export async function deleteDryBatch(id) {
+  const response = await http.delete(`/coffee/dry-batches/${id}`);
+  return response.data.data;
+}
+
+export async function listCoffeeSales(params) {
+  const response = await http.get('/coffee/sales', { params });
+  return { rows: response.data.data, meta: response.data.meta };
+}
+
+export async function createCoffeeSale(data) {
+  const response = await http.post('/coffee/sales', data);
+  return response.data.data;
+}
+
+export async function voidCoffeeSale(id, reason) {
+  const response = await http.post(`/coffee/sales/${id}/void`, { reason });
+  return response.data.data;
+}

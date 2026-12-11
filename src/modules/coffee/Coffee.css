@@ -841,3 +841,395 @@ button.coffee-breakdown__row:hover {
     opacity: 1;
   }
 }
+
+/* =========================================================================
+   Fase 35: cosecha, recolectores, bodega y ventas. Pensado para el teléfono
+   en el cafetal: dedos grandes, poco texto, todo a la vista.
+   ========================================================================= */
+
+.coffee-week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.coffee-week-nav__label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.coffee-week-nav__label span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.coffee-price-chip {
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.coffee-price-chip:hover {
+  text-decoration: underline;
+}
+
+/* Días de la semana */
+.coffee-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.coffee-days__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.coffee-days__day strong {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.coffee-days__day small {
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.coffee-days__day--today {
+  border-color: var(--color-primary);
+}
+
+.coffee-days__day--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.coffee-days__day--active strong,
+.coffee-days__day--active small {
+  color: #fff;
+}
+
+.coffee-days__day:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de pesaje por recolector */
+.coffee-weigh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.coffee-weigh {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised, var(--color-surface));
+}
+
+.coffee-weigh__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.coffee-weigh__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coffee-weigh__total {
+  color: var(--coffee-leaf);
+  white-space: nowrap;
+}
+
+.coffee-weigh__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coffee-weigh__chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+}
+
+.coffee-weigh__chip button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.coffee-weigh__chip button:disabled {
+  cursor: default;
+}
+
+.coffee-weigh__chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.coffee-weigh__chip--paid {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.coffee-weigh__chip .coffee-weigh__remove {
+  padding: 4px 8px 4px 2px;
+  color: var(--color-text-muted);
+}
+
+.coffee-weigh__chip .coffee-weigh__remove:hover {
+  color: var(--coffee-cherry);
+}
+
+.coffee-weigh__form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.coffee-weigh__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* 16px: el teléfono no hace zoom al escribir */
+}
+
+.coffee-weigh__input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.coffee-owed {
+  color: var(--coffee-cherry);
+}
+
+.coffee-muted-value {
+  color: var(--color-text-muted);
+}
+
+/* Pagos de la semana */
+.coffee-payrolls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coffee-payroll {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.coffee-payroll--void {
+  opacity: 0.6;
+}
+
+.coffee-payroll__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.coffee-payroll__head > :last-child {
+  margin-left: auto;
+}
+
+.coffee-payroll__lines,
+.coffee-price-history {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coffee-payroll__lines li,
+.coffee-price-history li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.coffee-payroll__lines li > :not(:first-child),
+.coffee-price-history li > span:nth-child(2) {
+  text-align: right;
+}
+
+/* Lista para elegir a quién se paga */
+.coffee-pay-list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.coffee-pay-list__row,
+.coffee-pay-list__total {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.coffee-pay-list__row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.coffee-pay-list__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coffee-pay-list__total {
+  grid-template-columns: 1fr auto auto;
+  border-bottom: 0;
+  font-weight: 600;
+  cursor: default;
+}
+
+/* Precio del kilo */
+.coffee-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.coffee-price strong {
+  font-size: 2rem;
+  color: var(--coffee-leaf);
+}
+
+.coffee-price span {
+  color: var(--color-text-muted);
+}
+
+/* Panel: cosecha y ganancia */
+.coffee-harvest-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+}
+
+.coffee-harvest-facts div {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.coffee-harvest-facts dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.coffee-harvest-facts dt svg {
+  width: 16px;
+  height: 16px;
+}
+
+.coffee-harvest-facts dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.coffee-years {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.coffee-years th,
+.coffee-years td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+}
+
+.coffee-years th:first-child {
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .coffee-price-chip {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .coffee-weigh-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coffee-days__day strong {
+    font-size: var(--text-base, 1rem);
+  }
+}

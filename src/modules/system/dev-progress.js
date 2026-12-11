@@ -9,8 +9,8 @@
  * status de tarea: 'approved' | 'review' (entregada, esperando aprobación) | 'pending'
  */
 export const DEV_PROGRESS = {
-  updatedOn: '2026-12-09',
-  currentPhase: 30,
+  updatedOn: '2026-12-10',
+  currentPhase: 35,
   phases: [
     { number: 1, layer: 'Backend', title: 'Fundaciones', status: 'approved' },
     { number: 2, layer: 'Frontend', title: 'Sistema de diseño y layout', status: 'approved' },
@@ -171,7 +171,7 @@ export const DEV_PROGRESS = {
       status: 'current',
       tasks: [
         { id: '30.1', title: 'Revisión de seguridad integral', status: 'approved' },
-        { id: '30.2', title: 'Registros, salud y configuración de producción', status: 'review' },
+        { id: '30.2', title: 'Registros, salud y configuración de producción', status: 'approved' },
         { id: '30.3', title: 'Copias de seguridad y restauración', status: 'pending' },
         { id: '30.4', title: 'Carga por pantalla y rendimiento del frontend', status: 'pending' },
         { id: '30.5', title: 'Pruebas del frontend', status: 'pending' },
@@ -218,13 +218,27 @@ export const DEV_PROGRESS = {
       number: 34,
       layer: 'Ambos',
       title: 'NexCoffe: el cultivo de café',
-      status: 'current',
+      status: 'approved',
       tasks: [
         { id: '34.1', title: 'Lotes, inversiones y plan (backend)', status: 'approved' },
         { id: '34.2', title: 'Pantallas de NexCoffe', status: 'approved' },
         { id: '34.3', title: 'Calendario, finanzas y auditoría', status: 'approved' },
         { id: '34.4', title: 'Pruebas y verificación', status: 'approved' },
-        { id: '34.5', title: 'Despliegue', status: 'review' },
+        { id: '34.5', title: 'Despliegue', status: 'approved' },
+      ],
+    },
+    {
+      number: 35,
+      layer: 'Ambos',
+      title: 'NexCoffe: cosecha, ventas y ganancia',
+      status: 'current',
+      tasks: [
+        { id: '35.1', title: 'Recolectores, pesajes y pago semanal (backend)', status: 'approved' },
+        { id: '35.2', title: 'Bodega, ventas, finanzas y ganancia (backend)', status: 'approved' },
+        { id: '35.3', title: 'Pantallas de cosecha y recolectores', status: 'approved' },
+        { id: '35.4', title: 'Ventas, bodega y panel con la ganancia', status: 'approved' },
+        { id: '35.5', title: 'Pruebas y verificación', status: 'approved' },
+        { id: '35.6', title: 'Despliegue', status: 'pending' },
       ],
     },
   ],

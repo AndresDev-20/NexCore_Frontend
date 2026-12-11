@@ -37,7 +37,7 @@ export function InvestmentFormModal({ state, lookups, onClose, onSaved }) {
       open={Boolean(state)}
       onClose={onClose}
       size="lg"
-      title={editing ? `Corregir ${editing.code}` : 'Registrar inversión'}
+      title={editing ? `Corregir ${editing.code}` : 'Registrar gasto o inversión'}
       description={editing ? 'Corrige la labor, el lote o el producto. El dinero no se edita: si el monto o el origen están mal, anula y registra de nuevo.' : 'Todo lo que se le echa al café: abono, limpias, fumigación… y de dónde salió la plata.'}
     >
       {state && lookups && <InvestmentForm key={editing?.id ?? 'new'} defaults={state} editing={editing} lookups={lookups} onCancel={onClose} onSaved={onSaved} />}
@@ -326,7 +326,7 @@ function InvestmentForm({ defaults, editing, lookups, onCancel, onSaved }) {
           Cancelar
         </Button>
         <Button type="submit" loading={isSubmitting}>
-          {editing ? 'Guardar corrección' : 'Registrar inversión'}
+          {editing ? 'Guardar corrección' : 'Registrar gasto o inversión'}
         </Button>
       </div>
     </form>

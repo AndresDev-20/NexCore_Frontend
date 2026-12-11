@@ -94,7 +94,7 @@ export function LotDetailPage() {
           )}
           {canInvest && lot.status !== 'retired' && (
             <Button icon={Plus} onClick={() => setInvestState({ lotId: lot.id })} disabled={!lookups}>
-              Registrar inversión
+              Registrar gasto o inversión
             </Button>
           )}
         </div>

@@ -50,6 +50,9 @@ import { LotsPage } from '../modules/coffee/pages/LotsPage';
 import { LotDetailPage } from '../modules/coffee/pages/LotDetailPage';
 import { InvestmentsPage } from '../modules/coffee/pages/InvestmentsPage';
 import { CarePlanPage } from '../modules/coffee/pages/CarePlanPage';
+import { HarvestPage } from '../modules/coffee/pages/HarvestPage';
+import { PickersPage } from '../modules/coffee/pages/PickersPage';
+import { SalesPage } from '../modules/coffee/pages/SalesPage';
 import { ReportsLayout } from '../modules/reports/pages/ReportsLayout';
 import { ReportsCatalogPage } from '../modules/reports/pages/ReportsCatalogPage';
 import { ReportViewerPage } from '../modules/reports/pages/ReportViewerPage';
@@ -346,7 +349,10 @@ const coffeeRoute = (item) => ({
     { index: true, element: <CoffeePanelPage />, handle: { title: 'Panel del café', section: item.section } },
     { path: 'lots', element: <LotsPage />, handle: { title: 'Lotes', section: item.section } },
     { path: 'lots/:id', element: <LotDetailPage />, handle: { title: 'Ficha del lote', section: item.section } },
-    { path: 'investments', element: <InvestmentsPage />, handle: { title: 'Inversiones', section: item.section } },
+    { path: 'harvest', element: <HarvestPage />, handle: { title: 'Cosecha', section: item.section } },
+    { path: 'pickers', element: <PickersPage />, handle: { title: 'Recolectores', section: item.section } },
+    { path: 'sales', element: <SalesPage />, handle: { title: 'Ventas y bodega', section: item.section } },
+    { path: 'investments', element: <InvestmentsPage />, handle: { title: 'Gastos e inversiones', section: item.section } },
     { path: 'care', element: <CarePlanPage />, handle: { title: 'Plan de labores', section: item.section } },
   ],
 });

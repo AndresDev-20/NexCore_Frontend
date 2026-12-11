@@ -92,6 +92,12 @@ export const ENTITY_TYPES = {
   coffee_lot: { label: 'NexCoffe: lotes', icon: Sprout },
   coffee_investment: { label: 'NexCoffe: inversiones', icon: Coffee },
   coffee_care_plan: { label: 'NexCoffe: plan de labores', icon: CalendarClock },
+  coffee_picker: { label: 'NexCoffe: recolectores', icon: Coffee },
+  coffee_picking_price: { label: 'NexCoffe: precio del kilo', icon: Coffee },
+  coffee_weighing: { label: 'NexCoffe: pesajes', icon: Coffee },
+  coffee_payroll: { label: 'NexCoffe: pagos a recolectores', icon: Coffee },
+  coffee_dry_batch: { label: 'NexCoffe: entradas a bodega', icon: Coffee },
+  coffee_sale: { label: 'NexCoffe: ventas de café', icon: Coffee },
 };
 
 /** El registro afectado, con artículo, para las frases genéricas. */
@@ -122,6 +128,12 @@ const ENTITY_NOUNS = {
   coffee_lot: 'un lote de café',
   coffee_investment: 'una inversión en el café',
   coffee_care_plan: 'una labor del plan',
+  coffee_picker: 'un recolector',
+  coffee_picking_price: 'el precio del kilo recogido',
+  coffee_weighing: 'un pesaje',
+  coffee_payroll: 'una planilla de recolectores',
+  coffee_dry_batch: 'una entrada de café seco',
+  coffee_sale: 'una venta de café',
   server_monitor: 'el agente de monitoreo de un servidor',
 };
 
@@ -220,7 +232,7 @@ export const AUDIT_MODULES = [
   { value: 'documents', label: 'Documentos y calendario', types: ['document', 'calendar_event'] },
   { value: 'products', label: 'Productos y licencias', types: ['product', 'product_plan', 'product_manifest', 'product_installation', 'license'] },
   { value: 'reports', label: 'Reportes', types: ['report'] },
-  { value: 'coffee', label: 'NexCoffe', types: ['coffee_lot', 'coffee_investment', 'coffee_care_plan'] },
+  { value: 'coffee', label: 'NexCoffe', types: ['coffee_lot', 'coffee_investment', 'coffee_care_plan', 'coffee_picker', 'coffee_picking_price', 'coffee_weighing', 'coffee_payroll', 'coffee_dry_batch', 'coffee_sale'] },
 ];
 
 export function entityInfo(entityType) {

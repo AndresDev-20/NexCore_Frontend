@@ -61,7 +61,7 @@ export function InvestmentsPage() {
       <div className="coffee-toolbar coffee-toolbar--end">
         {canInvest && (
           <Button icon={Plus} onClick={() => setFormState({ lotId: filter('lotId') && filter('lotId') !== 'farm' ? filter('lotId') : undefined, activityType: filter('activityType') || undefined })} disabled={!lookups}>
-            Registrar inversión
+            Registrar gasto o inversión
           </Button>
         )}
       </div>
@@ -87,7 +87,7 @@ export function InvestmentsPage() {
         </Card>
       )}
 
-      <InvestmentsTable params={params} title="Inversiones" refreshKey={refreshKey} lookups={lookups} onLoaded={onLoaded} onChanged={() => setRefreshKey((k) => k + 1)}>
+      <InvestmentsTable params={params} title="Gastos e inversiones" refreshKey={refreshKey} lookups={lookups} onLoaded={onLoaded} onChanged={() => setRefreshKey((k) => k + 1)}>
         <FilterBar className="finance-filters coffee-filters" activeCount={active}>
           <Input icon={Search} placeholder="Buscar por descripción, producto o código" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Buscar inversiones" />
           <Select

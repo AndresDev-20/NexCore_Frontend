@@ -29,7 +29,7 @@ export function CoffeeLayout() {
           <h2 className="coffee-page__title">
             Nex<span>Coffe</span>
           </h2>
-          <p className="coffee-page__subtitle">Tu cultivo de café: los lotes, todo lo que se le invierte y cada labor a tiempo.</p>
+          <p className="coffee-page__subtitle">Tu cultivo de café: los lotes, lo que se invierte, la cosecha, las ventas y la ganancia.</p>
         </div>
       </header>
 

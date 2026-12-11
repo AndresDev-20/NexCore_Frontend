@@ -1,4 +1,5 @@
-import { Bean, Droplets, Ellipsis, Landmark, PiggyBank, Scissors, Shovel, SprayCan, Sprout, Truck, Users, Wallet, Wrench, History, HandCoins } from 'lucide-react';
+import { divideScaled, multiplyScaled } from '../../utils/decimal';
+import { Banknote, Bean, Droplets, Ellipsis, Factory, Landmark, PiggyBank, Scissors, Shovel, SprayCan, Sprout, Sun, Sunset, Truck, User, Users, Utensils, Wallet, Wrench, History, HandCoins, Clock } from 'lucide-react';
 
 /**
  * Textos, iconos y colores de NexCoffe (Fase 34). Los valores (claves en
@@ -15,6 +16,8 @@ export const ACTIVITY_TYPES = {
   labor: { label: 'Jornales', icon: Users, color: 'var(--coffee-amber)' },
   supplies: { label: 'Herramientas e insumos', icon: Wrench, color: 'var(--coffee-steel)' },
   transport: { label: 'Transporte', icon: Truck, color: 'var(--coffee-bean)' },
+  food: { label: 'Alimentación', icon: Utensils, color: 'var(--coffee-amber)' },
+  processing: { label: 'Beneficio y secado', icon: Factory, color: 'var(--coffee-bean)' },
   other: { label: 'Otra', icon: Ellipsis, color: 'var(--coffee-muted)' },
 };
 
@@ -30,6 +33,8 @@ export const ACTIVITY_HINTS = {
   labor: 'Jornales de plateo',
   supplies: 'Compra de machetes y bomba de espalda',
   transport: 'Flete de los bultos de abono',
+  food: 'Mercado para los recolectores',
+  processing: 'Lavado y secado de la semana',
   other: 'Análisis de suelo',
 };
 
@@ -130,3 +135,68 @@ export function quantityText(investment) {
 }
 
 export const BEAN_ICON = Bean;
+
+/* ------------------------- Fase 35: cosecha y ventas ------------------------- */
+
+/** Momento del pesaje. */
+export const SLOTS = {
+  midday: { label: 'Mediodía', icon: Sun },
+  evening: { label: 'Tarde', icon: Sunset },
+  other: { label: 'Otro', icon: Clock },
+};
+
+/** De dónde sale la plata del pago a los recolectores (sin «antes de NexCore»). */
+export const PAYROLL_FUNDING = Object.fromEntries(Object.entries(FUNDING_SOURCES).filter(([key]) => key !== 'historic'));
+
+/** Unidades de venta del café pergamino seco. */
+export const SALE_UNITS = {
+  kg: { label: 'Kilos', short: 'kg', kilos: '1' },
+  arroba: { label: 'Arrobas (12,5 kg)', short: '@', kilos: '12.5' },
+  carga: { label: 'Cargas (125 kg)', short: 'carga', kilos: '125' },
+};
+
+export const SALE_UNIT_OPTIONS = Object.entries(SALE_UNITS).map(([value, { label }]) => ({ value, label }));
+
+/** El precio se da por kilo, por arroba o por carga. */
+export const PRICE_UNIT_OPTIONS = [
+  { value: 'kg', label: 'Kilo' },
+  { value: 'arroba', label: 'Arroba' },
+  { value: 'carga', label: 'Carga' },
+];
+
+const positive = (v) => typeof v === 'string' && v !== '' && Number(v) > 0;
+/**
+ * Lo mismo que calcula el backend, al centavo: kilos = cantidad × kilos de su
+ * unidad; bruto = precio × kilos ÷ kilos de la unidad del precio.
+ */
+export function saleAmounts({ quantity, quantityUnit, priceUnit, unitPrice }) {
+  if (!positive(quantity) || !positive(unitPrice)) return null;
+  const kilos = multiplyScaled(quantity, SALE_UNITS[quantityUnit].kilos, { aScale: 2, bScale: 3, resultScale: 3 });
+  const inPriceUnits = divideScaled(kilos, SALE_UNITS[priceUnit].kilos, { aScale: 3, bScale: 3, resultScale: 6 });
+  const gross = multiplyScaled(unitPrice, inPriceUnits, { aScale: 2, bScale: 6, resultScale: 2 });
+  return { kilos, gross };
+}
+
+
+/** A dónde entra la plata de una venta. */
+export const SALE_DESTINATIONS = {
+  account: { label: 'Cuenta de NexCore', short: 'Nexoon', icon: Wallet, tone: 'primary', hint: 'Sube el saldo de esa cuenta y el flujo de caja de Nexoon. No es ingreso de Nexoon: su utilidad no cambia.' },
+  cash: { label: 'Efectivo', short: 'Efectivo', icon: Banknote, tone: 'success', hint: 'Plata en mano. No toca las cuentas de Nexoon.' },
+  personal: { label: 'Cuenta personal', short: 'Personal', icon: User, tone: 'warning', hint: 'Tu cuenta por fuera de NexCore. No toca las cuentas de Nexoon.' },
+  other: { label: 'Otro', short: 'Otro', icon: HandCoins, tone: 'neutral', hint: 'Cualquier otro destino. No toca las cuentas de Nexoon.' },
+};
+
+/** «12,5 kg» */
+export function kilosText(value, digits = 2) {
+  return `${Number(value ?? 0).toLocaleString('es-CO', { maximumFractionDigits: digits })} kg`;
+}
+
+/** «3,2 @» */
+export function arrobasText(value) {
+  return `${Number(value ?? 0).toLocaleString('es-CO', { maximumFractionDigits: 2 })} @`;
+}
+
+/** Hora del día → momento sugerido para el pesaje. */
+export function suggestedSlot(date = new Date()) {
+  return date.getHours() < 15 ? 'midday' : 'evening';
+}

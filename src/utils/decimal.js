@@ -89,3 +89,23 @@ export function paidPercent(paid, total) {
   const pct = divideRounded(toUnits(paid) * 100n, t);
   return Number(pct < 0n ? 0n : pct > 100n ? 100n : pct);
 }
+
+const pow10 = (n) => 10n ** BigInt(n);
+
+/**
+ * multiplyScaled('1.5', '125', { aScale: 2, bScale: 3, resultScale: 3 }) → '187.500'
+ * Producto exacto con las escalas de cada valor; redondeo mitad hacia afuera
+ * (mismo criterio que multiplyDecimal del backend).
+ */
+export function multiplyScaled(a, b, { aScale = 2, bScale = 2, resultScale = 2 } = {}) {
+  const product = toUnits(a, aScale) * toUnits(b, bScale);
+  const shift = aScale + bScale - resultScale;
+  return fromUnits(shift >= 0 ? divideRounded(product, pow10(shift)) : product * pow10(-shift), resultScale);
+}
+
+/** divideScaled('187.5', '12.5', { aScale: 3, bScale: 3, resultScale: 6 }) → '15.000000' */
+export function divideScaled(a, b, { aScale = 2, bScale = 2, resultScale = 2 } = {}) {
+  const numerator = toUnits(a, aScale) * pow10(bScale + resultScale);
+  const denominator = toUnits(b, bScale) * pow10(aScale);
+  return fromUnits(divideRounded(numerator, denominator), resultScale);
+}

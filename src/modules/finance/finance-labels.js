@@ -69,6 +69,9 @@ export function movementLabel(movement) {
   if (movement.source === 'withdrawal') return movement.kind === 'reversal' ? 'Anulación de retiro' : 'Retiro del dueño';
   // Fase 34: lo que se le invierte al café desde una cuenta de NexCore.
   if (movement.source === 'coffee') return movement.kind === 'reversal' ? 'Anulación de inversión NexCoffe' : 'Inversión NexCoffe';
+  // Fase 35: pago a los recolectores y venta de café (entra plata).
+  if (movement.source === 'coffee_payroll') return movement.kind === 'reversal' ? 'Anulación de pago a recolectores' : 'Pago a recolectores NexCoffe';
+  if (movement.source === 'coffee_sale') return movement.kind === 'reversal' ? 'Anulación de venta de café' : 'Venta de café NexCoffe';
   if (movement.source === 'transfer') {
     if (movement.kind === 'reversal') return 'Anulación de traslado';
     return movement.direction === 'incoming' ? 'Traslado recibido' : 'Traslado enviado';

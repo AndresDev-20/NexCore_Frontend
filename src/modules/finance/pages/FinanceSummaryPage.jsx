@@ -32,6 +32,14 @@ function readPreset() {
 }
 
 /** Resumen financiero del período: indicadores, gráficas, pendientes y saldos. */
+/** «Recibido − pagado − retiros», más lo que salió hacia NexCoffe o entró por ventas de café. */
+function coffeeHint(out, sales, money) {
+  const parts = ['Recibido − pagado − retiros'];
+  if (out && out !== '0.00') parts.push(`− ${money(out)} a NexCoffe`);
+  if (sales && sales !== '0.00') parts.push(`+ ${money(sales)} de ventas de café`);
+  return parts.join(' ');
+}
+
 export function FinanceSummaryPage() {
   const { user: me } = useAuth();
   const today = todayIn(me.company?.timezone);
@@ -144,7 +152,7 @@ export function FinanceSummaryPage() {
                 <KpiCard label="Retiros personales" icon={User} tone="primary" loading={loading} value={summary && money(summary.withdrawals)} hint="Gastos personales del dueño. No bajan la utilidad" />
                 <KpiCard label="Flujo de caja" icon={Activity} tone={summary && isNegative(summary.netCashFlow) ? 'danger' : 'primary'} loading={loading}
                   value={summary && money(summary.netCashFlow)}
-                  hint={summary && summary.coffeeInvestments && summary.coffeeInvestments !== '0.00' ? `Recibido − pagado − retiros − ${money(summary.coffeeInvestments)} invertidos en NexCoffe` : 'Recibido − pagado − retiros'} />
+                  hint={summary ? coffeeHint(summary.coffeeInvestments, summary.coffeeSales, money) : undefined} />
               </div>
             </div>
           </section>

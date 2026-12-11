@@ -1,4 +1,4 @@
-import { CalendarClock, Coins, Plus, RefreshCw, Sprout, Trees, Wallet } from 'lucide-react';
+import { CalendarClock, Coins, HandCoins, Plus, RefreshCw, Scale, Sprout, Store, Trees, TrendingDown, TrendingUp, Wallet, Warehouse } from 'lucide-react';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { getCoffeePanel } from '../../../api/coffee.api';
@@ -17,7 +17,7 @@ import { CoffeePlant } from '../components/CoffeePlant';
 import { InvestmentFormModal } from '../components/InvestmentFormModal';
 import { LotCard } from '../components/LotCard';
 import { LotFormModal } from '../components/LotFormModal';
-import { ACTIVITY_TYPES, DUE_STATUSES, FUNDING_SOURCES, STAGES, ageText, dueText, harvestText, intervalText, quantityText } from '../coffee-labels';
+import { arrobasText, kilosText, ACTIVITY_TYPES, DUE_STATUSES, FUNDING_SOURCES, STAGES, ageText, dueText, harvestText, intervalText, quantityText } from '../coffee-labels';
 
 const InvestmentMonths = lazy(() => import('../components/CoffeeCharts').then((m) => ({ default: m.InvestmentMonths })));
 
@@ -75,7 +75,7 @@ export function CoffeePanelPage() {
       )}
       {canInvest && !noLots && (
         <Button icon={Plus} onClick={() => setInvestState({})} disabled={!lookups}>
-          Registrar inversión
+          Registrar gasto o inversión
         </Button>
       )}
     </div>
@@ -139,6 +139,8 @@ export function CoffeePanelPage() {
           </div>
         </section>
       )}
+
+      {!noLots && panel && <HarvestResults harvest={panel.harvest} money={money} />}
 
       {panel && !noLots && (
         <>
@@ -268,5 +270,62 @@ export function CoffeePanelPage() {
         }}
       />
     </>
+  );
+}
+
+/**
+ * Cosecha y ganancia (Fase 35): ventas − (gastos e inversiones + recolección),
+ * desde el inicio y por año; lo recogido, lo que se debe a los recolectores y
+ * lo que hay en bodega.
+ */
+function HarvestResults({ harvest, money }) {
+  const { totals, stock, byYear } = harvest;
+  const losing = totals.profit.startsWith('-');
+  return (
+    <Card title="Cosecha y ganancia" subtitle="Ventas menos todo lo que ha costado el café: gastos, inversiones y recolección">
+      <div className="finance-kpis__grid finance-kpis__grid--four">
+        <KpiCard label="Ventas" icon={Store} tone="success" value={money(totals.sales)} hint={`${kilosText(totals.kilosSold)} vendidos`} />
+        <KpiCard label="Costos" icon={Coins} tone="warning" value={money(totals.costs)} hint={`${money(totals.investments)} gastos e inversiones + ${money(totals.picking)} recolección`} />
+        <KpiCard label={losing ? 'Falta por recuperar' : 'Ganancia'} icon={losing ? TrendingDown : TrendingUp} tone={losing ? 'danger' : 'success'} value={money(totals.profit)} hint="Desde el inicio del cultivo" />
+        <KpiCard label="Costo por arroba" icon={Scale} tone="neutral" value={totals.costPerArroba ? money(totals.costPerArroba) : '—'} hint={totals.costPerDryKilo ? `${money(totals.costPerDryKilo)} por kilo seco` : 'Aparece cuando entre café seco a la bodega'} />
+      </div>
+      <dl className="coffee-harvest-facts">
+        <div>
+          <dt><Scale aria-hidden="true" /> Recogido</dt>
+          <dd className="tabular-nums">{kilosText(totals.kilosPicked)}</dd>
+        </div>
+        <div>
+          <dt><HandCoins aria-hidden="true" /> Por pagar a recolectores</dt>
+          <dd className="tabular-nums">{money(totals.owedToPickers)}</dd>
+        </div>
+        <div>
+          <dt><Warehouse aria-hidden="true" /> En bodega</dt>
+          <dd className="tabular-nums">{arrobasText(stock.arrobas)} · {kilosText(stock.kilos)}</dd>
+        </div>
+      </dl>
+      {byYear.length > 1 && (
+        <table className="coffee-years">
+          <caption className="sr-only">Ganancia por año</caption>
+          <thead>
+            <tr>
+              <th scope="col">Año</th>
+              <th scope="col">Ventas</th>
+              <th scope="col">Costos</th>
+              <th scope="col">Ganancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byYear.map((y) => (
+              <tr key={y.year}>
+                <th scope="row">{y.year}</th>
+                <td className="tabular-nums">{money(y.sales)}</td>
+                <td className="tabular-nums">{money(y.costs)}</td>
+                <td className={`tabular-nums${y.profit.startsWith('-') ? ' coffee-owed' : ''}`}>{money(y.profit)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Card>
   );
 }
