@@ -337,6 +337,8 @@ const dashboardRoute = (item) => ({
 });
 
 /** NexCoffe (Fase 34): el cultivo de café del dueño, con sus pestañas. */
+// Fase 35: el menú parte NexCoffe en «Levante del cultivo» y «Producción»; el encabezado dice NexCoffe en todas sus pantallas.
+const COFFEE_SECTION = 'NexCoffe';
 const coffeeRoute = (item) => ({
   path: 'coffee',
   element: (
@@ -344,16 +346,16 @@ const coffeeRoute = (item) => ({
       <CoffeeLayout />
     </RequirePermission>
   ),
-  handle: { title: 'NexCoffe', section: item.section },
+  handle: { title: 'NexCoffe', section: COFFEE_SECTION },
   children: [
-    { index: true, element: <CoffeePanelPage />, handle: { title: 'Panel del café', section: item.section } },
-    { path: 'lots', element: <LotsPage />, handle: { title: 'Lotes', section: item.section } },
-    { path: 'lots/:id', element: <LotDetailPage />, handle: { title: 'Ficha del lote', section: item.section } },
-    { path: 'harvest', element: <HarvestPage />, handle: { title: 'Cosecha', section: item.section } },
-    { path: 'pickers', element: <PickersPage />, handle: { title: 'Recolectores', section: item.section } },
-    { path: 'sales', element: <SalesPage />, handle: { title: 'Ventas y bodega', section: item.section } },
-    { path: 'investments', element: <InvestmentsPage />, handle: { title: 'Gastos e inversiones', section: item.section } },
-    { path: 'care', element: <CarePlanPage />, handle: { title: 'Plan de labores', section: item.section } },
+    { index: true, element: <CoffeePanelPage />, handle: { title: 'Panel del café', section: COFFEE_SECTION } },
+    { path: 'lots', element: <LotsPage />, handle: { title: 'Lotes', section: COFFEE_SECTION } },
+    { path: 'lots/:id', element: <LotDetailPage />, handle: { title: 'Ficha del lote', section: COFFEE_SECTION } },
+    { path: 'harvest', element: <HarvestPage />, handle: { title: 'Cosecha', section: COFFEE_SECTION } },
+    { path: 'pickers', element: <PickersPage />, handle: { title: 'Recolectores', section: COFFEE_SECTION } },
+    { path: 'sales', element: <SalesPage />, handle: { title: 'Ventas y bodega', section: COFFEE_SECTION } },
+    { path: 'investments', element: <InvestmentsPage />, handle: { title: 'Gastos e inversiones', section: COFFEE_SECTION } },
+    { path: 'care', element: <CarePlanPage />, handle: { title: 'Plan de labores', section: COFFEE_SECTION } },
   ],
 });
 

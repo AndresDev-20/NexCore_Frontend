@@ -168,17 +168,24 @@ export const NAVIGATION = [
       },
     ],
   },
+  // Fase 35: NexCoffe en dos bloques: el levante del cultivo y la producción (cosecha y ventas).
   {
-    section: 'NexCoffe',
+    section: 'Levante del cultivo',
     company: 'nexcoffe',
     items: [
       { path: '/coffee', label: 'Panel del café', icon: Coffee, permission: 'coffee.read', end: true, description: 'Lo invertido, lo vendido, la ganancia y cómo van los lotes.' },
-      { path: '/coffee/harvest', label: 'Cosecha', icon: Scale, permission: 'coffee.read', parent: '/coffee', description: 'Los kilos de cada recolector y el pago de la semana.' },
-      { path: '/coffee/pickers', label: 'Recolectores', icon: Users2, permission: 'coffee.read', parent: '/coffee', description: 'Quiénes recogen y el precio del kilo.' },
-      { path: '/coffee/sales', label: 'Ventas y bodega', icon: Store, permission: 'coffee.read', parent: '/coffee', description: 'El café seco en bodega y lo vendido por arroba o carga.' },
       { path: '/coffee/lots', label: 'Lotes', icon: Sprout, permission: 'coffee.read', parent: '/coffee', description: 'Árboles, semilla y edad de cada lote.' },
       { path: '/coffee/investments', label: 'Gastos e inversiones', icon: Coins, permission: 'coffee.read', parent: '/coffee', description: 'Abonos, limpias, comida, secado y de dónde salió la plata.' },
       { path: '/coffee/care', label: 'Plan de labores', icon: CalendarClock, permission: 'coffee.read', parent: '/coffee', description: 'Cada cuánto toca cada labor.' },
+    ],
+  },
+  {
+    section: 'Producción',
+    company: 'nexcoffe',
+    items: [
+      { path: '/coffee/harvest', label: 'Cosecha', icon: Scale, permission: 'coffee.read', parent: '/coffee', description: 'Los kilos de cada recolector y el pago de la semana.' },
+      { path: '/coffee/pickers', label: 'Recolectores', icon: Users2, permission: 'coffee.read', parent: '/coffee', description: 'Quiénes recogen y el precio del kilo.' },
+      { path: '/coffee/sales', label: 'Ventas y bodega', icon: Store, permission: 'coffee.read', parent: '/coffee', description: 'El café seco en bodega y lo vendido por arroba o carga.' },
     ],
   },
 ];

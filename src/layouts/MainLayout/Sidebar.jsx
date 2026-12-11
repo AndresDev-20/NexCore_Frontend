@@ -32,6 +32,8 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapsed, onNavigate }
   const groups = useMemo(() => visibleGroups(can), [can]);
   // Fase 34: con NexCoffe visible, el menú se parte en dos bloques (Nexoon y NexCoffe).
   const split = new Set(groups.map((g) => g.company)).size > 1;
+  // El título de la sección sobra si es la única de su empresa (el encabezado ya la nombra).
+  const groupsByCompany = groups.reduce((acc, g) => ({ ...acc, [g.company]: (acc[g.company] ?? 0) + 1 }), {});
 
   const classes = ['sidebar', collapsed && 'sidebar--collapsed', mobileOpen && 'sidebar--open']
     .filter(Boolean)
@@ -78,7 +80,7 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapsed, onNavigate }
                 <span className="sidebar__company-tag">{COMPANIES[group.company]?.tagline}</span>
               </p>
             )}
-            {!(split && group.company === 'nexcoffe') && <p className="sidebar__section-title">{group.section}</p>}
+            {!(split && group.company === 'nexcoffe' && groupsByCompany.nexcoffe === 1) && <p className="sidebar__section-title">{group.section}</p>}
             <ul className="sidebar__list">
               {group.items.map((item) => {
                 const Icon = item.icon;
