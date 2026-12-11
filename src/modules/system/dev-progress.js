@@ -238,7 +238,7 @@ export const DEV_PROGRESS = {
         { id: '35.3', title: 'Pantallas de cosecha y recolectores', status: 'approved' },
         { id: '35.4', title: 'Ventas, bodega y panel con la ganancia', status: 'approved' },
         { id: '35.5', title: 'Pruebas y verificación', status: 'approved' },
-        { id: '35.6', title: 'Despliegue', status: 'pending' },
+        { id: '35.6', title: 'Despliegue', status: 'current' },
       ],
     },
   ],
