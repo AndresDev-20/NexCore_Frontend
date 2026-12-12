@@ -14,13 +14,15 @@ import { Skeleton } from '../../../components/Skeleton/Skeleton';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { errorMessage } from '../../../utils/errors';
-import { formatDateTime, formatNumber } from '../../../utils/format';
+import { formatDateTime } from '../../../utils/format';
 import { applyServerErrors } from '../../../utils/forms';
 import { timeAgo } from '../../notifications/notification-labels';
 import { AgentInstallModal } from './AgentInstallModal';
-import { METRIC_LABELS, RANGE_OPTIONS, agentStatusOf, uptimeText } from './monitoring-labels';
-import { UsageMeter } from './UsageMeter';
+import { METRIC_LABELS, RANGE_OPTIONS, agentStatusOf } from './monitoring-labels';
+import { ServerHud } from './hud/ServerHud';
 import './Monitoring.css';
+
+const REFRESH_MS = 60_000;
 
 // Recharts se descarga solo al mostrar las gráficas (no entra en el paquete principal).
 const UsageChart = lazy(() => import('./MonitoringCharts').then((m) => ({ default: m.UsageChart })));
@@ -51,6 +53,17 @@ export function ServerMonitoringCard({ server }) {
     return () => {
       active = false;
     };
+  }, [server.id, range, key]);
+
+  // Refresco silencioso cada minuto (sin esqueleto) mientras la pestaña está visible.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      getServerMonitoring(server.id, range)
+        .then((data) => setState((s) => (s.key === key ? { data, error: null, key } : s)))
+        .catch(() => {});
+    }, REFRESH_MS);
+    return () => clearInterval(timer);
   }, [server.id, range, key]);
 
   const reload = () => setVersion((v) => v + 1);
@@ -163,47 +176,17 @@ export function ServerMonitoringCard({ server }) {
 
             {latest && (
               <>
-                <div className="mon-agent__now">
-                  <div className="mon-meters">
-                    <UsageMeter label="CPU" value={latest.cpuPct} threshold={monitor.thresholds.cpuAlertPct} />
-                    <UsageMeter label="Memoria" value={latest.memoryPct} threshold={monitor.thresholds.memoryAlertPct} />
-                    <UsageMeter label="Disco" value={latest.diskPct} threshold={monitor.thresholds.diskAlertPct} />
-                  </div>
-                  <dl className="mon-agent__facts">
-                    <div>
-                      <dt>Carga (1 · 5 · 15 min)</dt>
-                      <dd className="tabular-nums">{[latest.load1, latest.load5, latest.load15].map((v) => formatNumber(Number(v), { maximumFractionDigits: 2 })).join(' · ')}</dd>
-                    </div>
-                    <div>
-                      <dt>Encendido</dt>
-                      <dd>{uptimeText(latest.uptimeSeconds)}</dd>
-                    </div>
-                    <div>
-                      <dt>Memoria total</dt>
-                      <dd className="tabular-nums">{`${formatNumber(latest.memoryTotalMb / 1024, { maximumFractionDigits: 1 })} GB`}</dd>
-                    </div>
-                    <div>
-                      <dt>Disco total (/)</dt>
-                      <dd className="tabular-nums">{`${formatNumber(Number(latest.diskTotalGb), { maximumFractionDigits: 1 })} GB`}</dd>
-                    </div>
-                    <div>
-                      <dt>Equipo reportado</dt>
-                      <dd>{monitor.reportedHostname || '—'}</dd>
-                    </div>
-                    <div>
-                      <dt>Agente</dt>
-                      <dd>{`v${monitor.agentVersion}${monitor.lastReportIp ? ` · ${monitor.lastReportIp}` : ''}`}</dd>
-                    </div>
-                  </dl>
-                </div>
+                <ServerHud monitor={monitor} latest={latest} />
                 {loadingRange ? (
                   <Skeleton height="200px" radius="10px" />
                 ) : (
                   <Suspense fallback={<Skeleton height="200px" radius="10px" />}>
+                    <div className="hud hud--charts">
                     <div className="mon-charts">
                       {['cpu', 'memory', 'disk'].map((metric) => (
                         <UsageChart key={metric} metric={metric} points={data.points} granularity={data.granularity} threshold={monitor.thresholds[`${metric}AlertPct`]} timeZone={timeZone} />
                       ))}
+                    </div>
                     </div>
                   </Suspense>
                 )}

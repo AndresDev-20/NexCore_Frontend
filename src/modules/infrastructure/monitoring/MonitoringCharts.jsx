@@ -1,4 +1,4 @@
-import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
 import { METRIC_LABELS, msText, pctText } from './monitoring-labels';
 
 /**
@@ -130,7 +130,13 @@ export function UsageChart({ metric, points, granularity, threshold, timeZone })
               ) : null
             }
           />
-          <Line type="monotone" dataKey="value" name={label} stroke={SERIES} strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} connectNulls={false} />
+          <defs>
+            <linearGradient id={`usage-fill-${metric}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" style={{ stopColor: SERIES, stopOpacity: 0.35 }} />
+              <stop offset="100%" style={{ stopColor: SERIES, stopOpacity: 0 }} />
+            </linearGradient>
+          </defs>
+          <Area type="monotone" dataKey="value" name={label} stroke={SERIES} strokeWidth={2} fill={`url(#usage-fill-${metric})`} dot={false} activeDot={{ r: 4, stroke: SERIES, fill: 'var(--color-bg-elevated)', strokeWidth: 2 }} animationDuration={900} connectNulls={false} style={{ filter: 'drop-shadow(0 0 4px var(--chart-1))' }} />
         </ComposedChart>
       </ResponsiveContainer>
     </Frame>

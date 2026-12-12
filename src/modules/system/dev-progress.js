@@ -10,7 +10,7 @@
  */
 export const DEV_PROGRESS = {
   updatedOn: '2026-12-10',
-  currentPhase: 35,
+  currentPhase: 30,
   phases: [
     { number: 1, layer: 'Backend', title: 'Fundaciones', status: 'approved' },
     { number: 2, layer: 'Frontend', title: 'Sistema de diseño y layout', status: 'approved' },
@@ -231,15 +231,23 @@ export const DEV_PROGRESS = {
       number: 35,
       layer: 'Ambos',
       title: 'NexCoffe: cosecha, ventas y ganancia',
-      status: 'current',
+      status: 'approved',
       tasks: [
         { id: '35.1', title: 'Recolectores, pesajes y pago semanal (backend)', status: 'approved' },
         { id: '35.2', title: 'Bodega, ventas, finanzas y ganancia (backend)', status: 'approved' },
         { id: '35.3', title: 'Pantallas de cosecha y recolectores', status: 'approved' },
         { id: '35.4', title: 'Ventas, bodega y panel con la ganancia', status: 'approved' },
         { id: '35.5', title: 'Pruebas y verificación', status: 'approved' },
-        { id: '35.6', title: 'Despliegue', status: 'current' },
+        { id: '35.6', title: 'Despliegue', status: 'approved' },
+        { id: '35.7', title: 'Menú en Levante y Producción', status: 'approved' },
       ],
+    },
+    {
+      number: 36,
+      layer: 'Frontend',
+      title: 'Monitoreo con diseño gamer (HUD)',
+      status: 'approved',
+      tasks: [{ id: '36.1', title: 'Medidores HUD animados y responsivos', status: 'approved' }],
     },
   ],
 };

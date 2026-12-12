@@ -7,16 +7,18 @@ import { Badge } from '../../../components/Badge/Badge';
 import { Button } from '../../../components/Button/Button';
 import { Card } from '../../../components/Card/Card';
 import { DataTable } from '../../../components/DataTable/DataTable';
+import { EmptyState } from '../../../components/EmptyState/EmptyState';
 import { KpiCard } from '../../../components/KpiCard/KpiCard';
+import { Skeleton } from '../../../components/Skeleton/Skeleton';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { errorMessage } from '../../../utils/errors';
 import { formatDateOnly, formatDateTime } from '../../../utils/format';
 import { timeAgo } from '../../notifications/notification-labels';
 import { useInfrastructureLookups } from '../hooks/useInfrastructureLookups';
-import { SITE_STATUS, agentStatusOf, msText, pctText, sslDaysText, sslStatusOf } from './monitoring-labels';
+import { SITE_STATUS, msText, pctText, sslDaysText, sslStatusOf } from './monitoring-labels';
 import { SiteFormModal } from './SiteFormModal';
-import { UsageMeter } from './UsageMeter';
+import { ServerHudCard } from './hud/ServerHud';
 import './Monitoring.css';
 
 const REFRESH_MS = 60_000;
@@ -142,49 +144,6 @@ export function MonitoringPage() {
     },
   ];
 
-  const serverColumns = [
-    {
-      key: 'agent',
-      header: 'Agente',
-      render: (server) => {
-        const status = agentStatusOf(server.monitor);
-        return (
-          <Badge tone={status.tone} dot pulse={server.monitor?.status === 'silent'}>
-            {status.label}
-          </Badge>
-        );
-      },
-    },
-    {
-      key: 'name',
-      header: 'Servidor',
-      render: (server) => (
-        <span className="infra-cell">
-          <span className="infra-cell__main">{server.name}</span>
-          {server.monitor?.lastReportAt && (
-            <span className="infra-cell__meta" title={formatDateTime(server.monitor.lastReportAt)}>
-              Último reporte {timeAgo(server.monitor.lastReportAt)}
-            </span>
-          )}
-        </span>
-      ),
-    },
-    {
-      key: 'usage',
-      header: 'Uso actual',
-      render: (server) =>
-        server.latest ? (
-          <div className="mon-meters">
-            <UsageMeter compact label="CPU" value={server.latest.cpuPct} threshold={server.monitor.thresholds.cpuAlertPct} />
-            <UsageMeter compact label="Memoria" value={server.latest.memoryPct} threshold={server.monitor.thresholds.memoryAlertPct} />
-            <UsageMeter compact label="Disco" value={server.latest.diskPct} threshold={server.monitor.thresholds.diskAlertPct} />
-          </div>
-        ) : (
-          <span className="infra-cell__none">{server.monitor ? 'Sin reportes aún' : 'Instala el agente para ver datos'}</span>
-        ),
-    },
-  ];
-
   const domainColumns = [
     { key: 'name', header: 'Dominio', render: (domain) => <span className="infra-cell__main">{domain.name}</span> },
     {
@@ -304,16 +263,21 @@ export function MonitoringPage() {
         />
       </Card>
 
-      <Card title="Servidores" subtitle="Métricas que envía el agente instalado en cada servidor (cada 5 minutos)." flush>
-        <DataTable
-          caption="Servidores monitoreados"
-          columns={serverColumns}
-          rows={data?.servers ?? []}
-          loading={loading}
-          skeletonRows={3}
-          onRowClick={(server) => navigate(`/infrastructure/servers/${server.id}`)}
-          empty={{ icon: Server, title: 'No hay servidores', description: 'Registra los servidores en la pestaña Servidores.' }}
-        />
+      <Card title="Servidores" subtitle="Métricas que envía el agente instalado en cada servidor (cada 5 minutos). Toca uno para ver su telemetría completa.">
+        {loading ? (
+          <div className="hud-grid">
+            <Skeleton height="260px" radius="14px" />
+            <Skeleton height="260px" radius="14px" />
+          </div>
+        ) : data.servers.length ? (
+          <div className="hud-grid">
+            {data.servers.map((server) => (
+              <ServerHudCard key={server.id} server={server} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState icon={Server} title="No hay servidores" description="Registra los servidores en la pestaña Servidores." />
+        )}
       </Card>
 
       <Card title="Certificados HTTPS" subtitle="Se revisan cada 12 horas. Avisa a 14 y 3 días del vencimiento." flush>
